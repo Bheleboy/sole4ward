@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sole4ward - Every pair has miles left in it</title>
-<meta name="description" content="Find your fit, buy well, and pass your shoes on. Sole4ward is built for new runners and run clubs across South Africa.">
+<title>Sole4ward - Pre-loved running shoes, South Africa</title>
+<meta name="description" content="Sole4ward gives running shoes a second run in South Africa. Donate a pair, buy pre-loved with every cost shown, or join the waiting list.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -208,19 +208,29 @@
     .marquee-track { animation: none; }
     * { transition: none !important; }
   }
+
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 40px; }
+  .bars { display: grid; gap: 14px; margin-top: 24px; }
+  .bar-row { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: center; font-weight: 700; font-size: 15px; }
+  .bar-track { background: var(--mist); border-radius: 999px; height: 30px; position: relative; overflow: hidden; }
+  .bar-fill { background: var(--green); height: 100%; border-radius: 999px; min-width: 4px; }
+  .bar-fill.clay { background: var(--clay); }
+  .bar-val { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 13px; color: var(--ink); font-weight: 800; }
+  .chart-note { margin-top: 14px; font-size: 13px; color: var(--slate); }
+  .link-line { margin-top: 18px; font-weight: 800; }
+  .note-box { background: #FFFDF8; border: 1px solid var(--mist); border-radius: 22px; padding: 26px 28px; margin-top: 30px; color: var(--slate); }
+  @media (max-width: 960px) { .twocol { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 1fr; } }
 </style>
+
 </head>
 <body>
-
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="wordmark logo" href="#top" aria-label="Sole4ward home">SOLE<span class="four">4</span>WARD</a>
     <nav class="nav-links" aria-label="Main">
-      <a href="#fit">Fit</a>
-      <a href="#preloved">Pre-loved</a>
-      <a href="#clubs">Clubs</a>
+      <a href="#donate">Donate</a>
+      <a href="#new-runners">New runners</a>
       <a href="auction.html">Auction</a>
-      <a href="donate.html">Donate</a>
       <a href="clubs.html">Clubs</a>
       <a class="btn small" href="#waitlist">Join the list</a>
     </nav>
@@ -232,65 +242,219 @@
   <section class="hero" style="padding-bottom:72px">
     <div class="wrap hero-grid">
       <div>
-        <p class="kicker">Sole4ward: running shoe fit, pre-loved and pass-it-forward, South Africa</p>
-        <h1 class="display">Every pair<br>has <span class="green">miles</span><br><span class="outline">left.</span></h1>
-        <p class="lead">Find your fit. Buy well. Pass it on when the miles are done. Built for new runners and the clubs that bring them in.</p>
-        <p class="lead" style="margin-top:14px;font-size:17px"><b>Featured shoe:</b> <a href="https://www.asics.com/za/en-za/gel-nimbus-29/p/1012C060-400.html" rel="noopener">ASICS GEL-NIMBUS 29</a>, listed at R3,800 on asics.com/za.</p>
+        <p class="kicker">Pre-loved running shoes, South Africa</p>
+        <h1 class="display">Give running<br>shoes a <span class="green">second</span><br><span class="outline">run.</span></h1>
+        <p class="lead">We collect running shoes that still have use in them, clean and grade them, and sell them at auction. Every lot shows its full cost, and the running club named on it earns a share of the profit.</p>
         <div class="actions">
-          <a class="btn" href="#fit">Find my fit</a>
-          <a class="btn line" href="#preloved">Browse pre-loved</a>
+          <a class="btn" href="#donate">Donate a pair</a>
+          <a class="btn line" href="auction.html">Browse the auction</a>
         </div>
+        <p class="chart-note" style="margin-top:22px">Starting in South Africa. Donations are free.</p>
       </div>
-      <div class="hero-visual" aria-hidden="true"><img src="img/new-race-shoe-male.jpg" alt="">
-        <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
-          <path d="M20 420 C 90 360, 110 300, 180 300 S 300 380, 350 300 S 430 110, 460 60" fill="none" stroke="#1F6B4F" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round"/>
-          <circle cx="20" cy="420" r="14" fill="#1F6B4F"/>
-          <circle cx="460" cy="60" r="14" fill="#C8643B"/>
-          <g transform="translate(60 150) rotate(-8)">
-            <path d="M10 150 C 10 80, 60 40, 140 30 C 190 24, 220 60, 250 78 C 300 100, 360 110, 380 140 C 392 160, 380 178, 350 180 L 40 185 C 18 185, 10 170, 10 150 Z" fill="#1B1F1A"/>
-            <path d="M10 170 L 380 170 L 380 182 C 380 190, 372 194, 360 194 L 30 194 C 16 194, 10 186, 10 176 Z" fill="#1F6B4F"/>
-            <path d="M120 60 L 150 90 M150 52 L 180 82 M180 46 L 210 76" stroke="#F2B441" stroke-width="7" stroke-linecap="round"/>
-            <path d="M40 130 C 120 120, 220 120, 350 140" fill="none" stroke="#F6F2EA" stroke-width="8" stroke-linecap="round"/>
-          </g>
-        </svg>
-        <div class="bib b1">Pre-loved<br>drop</div>
-        <div class="bib b2">Fit first.</div>
+      <div class="hero-visual" aria-hidden="true"><img src="img/new-race-shoe-male.jpg" alt=""></div>
+    </div>
+  </section>
+
+  <section id="donate" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Donate</p>
+          <h2 class="display">Donate a pair.<br>We collect it.</h2>
+        </div>
+        <p>Donating costs you nothing. You get credit on the listing for the pair, not cash.</p>
+      </div>
+      <div class="flow">
+        <div><b>01</b><p><strong>Book online.</strong> Fill in the donation form and name your running club if you have one.</p></div>
+        <div><b>02</b><p><strong>We collect.</strong> Our courier picks the pair up. It costs you nothing.</p></div>
+        <div><b>03</b><p><strong>We clean and grade.</strong> Each pair is cleaned as it is, then graded for condition.</p></div>
+        <div><b>04</b><p><strong>Auction.</strong> The pair is listed with photos, grade and its full cost.</p></div>
+      </div>
+      <p class="link-line"><a class="btn" href="donate.html">Donate a pair</a></p>
+    </div>
+  </section>
+
+  <section id="transparency" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Transparency</p>
+          <h2 class="display">Every lot<br>shows its cost.</h2>
+        </div>
+        <p>Nothing is hidden in the fee. You can see what a pair cost us before you bid.</p>
+      </div>
+      <div class="calc">
+        <div>
+          <p class="kicker" style="color:var(--sun)">How the money moves</p>
+          <h3 class="display" style="font-size:56px;margin-top:10px">Cost plus 5%</h3>
+          <p style="margin-top:14px;color:#C5D9CE">The reserve is the lowest price we accept. It is our cost, including collection, cleaning and listing, plus 5%. Anything sold above the reserve is profit. 60% of that profit goes to the club named on the lot. Individuals never get a share of profit.</p>
+        </div>
+        <table>
+          <tr><td>Cost of shoe (collection, cleaning and listing)</td><td>R200</td></tr>
+          <tr><td>Reserve (cost plus 5%)</td><td>R210</td></tr>
+          <tr><td>Sold at (example)</td><td>R260</td></tr>
+          <tr><td>Profit above reserve</td><td>R50</td></tr>
+          <tr class="total"><td>Club kitty (60% of profit)</td><td>R30</td></tr>
+        </table>
+      </div>
+      <p class="example-note">Example figures for one lot. Every live lot shows its own cost, reserve and kitty. Every lot is listed as not brand-authenticated, and all photos show the actual pair.</p>
+    </div>
+  </section>
+
+  <section id="why" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Why we exist</p>
+          <h2 class="display">Too much waste.<br>Too few ways out.</h2>
+        </div>
+        <p>South Africa sends far more waste to landfill than it recycles. Textiles are part of that, and they are not yet covered by the country's extended producer responsibility rules.</p>
+      </div>
+      <div class="bars" role="img" aria-label="South African landfill waste in 2022: total 1.1 million tonnes, plastic just under 200,000 tonnes, textiles 70,300 tonnes">
+        <div class="bar-row"><span>All waste to landfill</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div><span class="bar-val">1.1 million t</span></div></div>
+        <div class="bar-row"><span>Plastic</span><div class="bar-track"><div class="bar-fill" style="width:18%"></div><span class="bar-val">just under 200,000 t</span></div></div>
+        <div class="bar-row"><span>Textiles</span><div class="bar-track"><div class="bar-fill clay" style="width:6.4%"></div><span class="bar-val">70,300 t</span></div></div>
+      </div>
+      <p class="chart-note">South African landfills, 2022. Source: Mail &amp; Guardian and Mondaq, citing national landfill data. Bars drawn to the total.</p>
+      <div class="save" style="margin-top:40px">
+        <div class="save-card">
+          <div class="n">122m</div>
+          <p>Tonnes of waste South Africa produces each year</p>
+          <small>Source: Daily Maverick, 2025</small>
+        </div>
+        <div class="save-card">
+          <div class="n">10%</div>
+          <p>Share of that waste that is recycled</p>
+          <small>Source: Daily Maverick, 2025</small>
+        </div>
+        <div class="save-card">
+          <div class="n">0</div>
+          <p>Textiles covered by South Africa's EPR rules so far</p>
+          <small>Source: Mondaq, citing the EPR framework</small>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Find your fit</span><span>Pre-loved</span><span>Pass it forward</span><span>Run clubs</span><span>New runners</span><span>Fair price</span><span>Find your fit</span><span>Pre-loved</span><span>Pass it forward</span><span>Run clubs</span><span>New runners</span><span>Fair price</span>
-    </div>
-  </div>
-
-  <section id="fit">
+  <section id="grading" style="padding-top:0">
     <div class="wrap">
       <div class="sec-head">
         <div>
-          <p class="kicker">The route</p>
-          <h2 class="display">Start<br>the run</h2>
+          <p class="kicker">How we grade</p>
+          <h2 class="display">Three grades.<br>Honest notes.</h2>
         </div>
-        <p>Three stops from your first step to passing your shoes on. Every stop keeps you running.</p>
+        <p>Every pair gets a grade and written condition notes. Photos show the actual pair, not a stock image.</p>
       </div>
-      <div class="route">
-        <div class="stop">
-          <div class="dot">01</div>
-          <h3>Find your fit</h3>
-          <p>A short quiz on your feet, terrain and budget. Get a shortlist and a sizing guide before you spend a rand.</p>
-        </div>
-        <div class="stop">
-          <div class="dot">02</div>
-          <h3>Buy well</h3>
-          <p>New or pre-loved. Every used pair shows size, model and an honest condition grade, with real photos.</p>
-        </div>
-        <div class="stop">
-          <div class="dot">03</div>
-          <h3>Pass it on</h3>
-          <p>Done with the miles? List it or drop it at your club. Get credit back and put a pair on someone else's feet.</p>
-        </div>
+      <div class="drop-grid">
+        <article class="drop">
+          <div class="body">
+            <span class="kicker">Grade A+</span>
+            <h3>Like new</h3>
+            <p style="margin-top:12px;color:var(--slate)">Minimal wear. No visible damage to the upper, midsole or outsole.</p>
+          </div>
+        </article>
+        <article class="drop">
+          <div class="body">
+            <span class="kicker">Grade A</span>
+            <h3>Good</h3>
+            <p style="margin-top:12px;color:var(--slate)">Normal wear for the miles done. Upper and midsole intact.</p>
+          </div>
+        </article>
+        <article class="drop">
+          <div class="body">
+            <span class="kicker">Grade B</span>
+            <h3>Worn</h3>
+            <p style="margin-top:12px;color:var(--slate)">Clear wear. Still usable for walking or light runs.</p>
+          </div>
+        </article>
       </div>
+      <div class="note-box"><b>Not brand-authenticated.</b> We clean and grade each pair ourselves. We do not confirm where a pair came from or whether it is genuine.</div>
+    </div>
+  </section>
+
+  <section id="new-runners" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">New runners</p>
+          <h2 class="display">New to running?<br>Start here.</h2>
+        </div>
+        <p>Fit, choosing a shoe, and buying pre-loved. Plain guides, written for beginners.</p>
+      </div>
+      <div class="guides">
+        <article class="guide">
+          <span class="k">Fit</span>
+          <h3>Measure and check your fit</h3>
+          <p>Know your foot length and width, and why the same size differs from one brand to the next.</p>
+          <a href="#fit">Request a fit check</a>
+        </article>
+        <article class="guide">
+          <span class="k">Choose</span>
+          <h3>Pick the right shoe</h3>
+          <p>Match a shoe to your terrain, weekly distance and foot width. New from the brand's own store, or pre-loved from auction.</p>
+          <a href="auction.html">Browse the auction</a>
+        </article>
+        <article class="guide">
+          <span class="k">Bid</span>
+          <h3>Buy pre-loved with the costs shown</h3>
+          <p>Every pre-loved lot shows its grade, size, reserve and cost. Bidding opens at launch.</p>
+          <a href="#waitlist">Join the waiting list</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="fit" style="padding-top:0">
+    <div class="wrap join">
+      <div>
+        <p class="kicker">Fit check, online</p>
+        <h2 class="display">Tell us how<br>you run.</h2>
+        <ul>
+          <li>Fill in the form. No fit day, no travel.</li>
+          <li>Tell us your terrain, weekly distance and foot width.</li>
+          <li>We reply with sizing guidance and the shoes that suit you.</li>
+        </ul>
+      </div>
+      <form class="waitlist" id="fit-form">
+        <h3>Request a fit check</h3>
+        <label>Name
+          <input type="text" name="name" autocomplete="name" required>
+        </label>
+        <label>Email or WhatsApp
+          <input type="text" name="contact" required>
+        </label>
+        <label>Country (required)
+          <select name="country" required>
+            <option value="">Select your country</option><option>South Africa</option><option>Botswana</option><option>Eswatini</option><option>Kenya</option><option>Lesotho</option><option>Mozambique</option><option>Namibia</option><option>Nigeria</option><option>Zambia</option><option>Zimbabwe</option><option>United Kingdom</option><option>United States</option><option>Other</option>
+          </select>
+        </label>
+        <label>Where do you mostly run?
+          <select name="running">
+            <option>Roads</option>
+            <option>Trails</option>
+            <option>Mixed</option>
+            <option>Not sure yet</option>
+          </select>
+        </label>
+        <label>Weekly distance
+          <select name="weekly">
+            <option>Just starting</option>
+            <option>Under 20 km</option>
+            <option>20 to 40 km</option>
+            <option>Over 40 km</option>
+          </select>
+        </label>
+        <label>Foot width
+          <select name="width">
+            <option>Standard</option>
+            <option>Wide</option>
+            <option>Narrow</option>
+            <option>Not sure</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Request my fit check</button>
+        <p class="form-note" id="fit-msg" role="status" aria-live="polite">Your details are used only to reply about your fit check.</p>
+      </form>
     </div>
   </section>
 
@@ -298,304 +462,88 @@
     <div class="wrap">
       <div class="club">
         <div>
-          <p class="kicker">For run clubs</p>
+          <p class="kicker">Partner clubs, South Africa</p>
           <h2 class="display">Bring the<br>crew in.</h2>
-          <p class="lead">Your members get a fit day, a discount code and a drop point for shoes that are ready to move. You get a club page, a reason to meet new runners, and a Pass It Forward board that shows where every pair went.</p>
+          <p class="lead">We are partnering with 50 running clubs in South Africa, and no more. Lots named to your club earn it 60% of the profit above reserve.</p>
           <div class="actions" style="margin-top:30px">
-            <a class="btn onDark" href="#waitlist">Partner your club</a>
+            <a class="btn onDark" href="clubs.html#apply">Apply for your club</a>
           </div>
         </div>
         <div class="perks">
           <div class="perk">
-            <div class="big">01</div>
-            <div><strong>Free fit day</strong><span>We bring the quiz and sizing guide to your Saturday run.</span></div>
+            <div class="big">60%</div>
+            <div><strong>Of profit above reserve</strong><span>On every lot named to your club, paid into your kitty.</span></div>
           </div>
           <div class="perk b">
-            <div class="big">15%</div>
-            <div><strong>Member code</strong><span>A discount for every club member on their first pair.</span></div>
+            <div class="big">PB</div>
+            <div><strong>Partner Badge</strong><span>For your socials and your club page.</span></div>
           </div>
           <div class="perk c">
-            <div class="big">R0</div>
-            <div><strong>Partner Badge</strong><span>Clubs that donate earn a badge for merch, marking them as responsible citizens who reuse, re-wear or upcycle running shoes.</span></div>
+            <div class="big">KT</div>
+            <div><strong>Club page</strong><span>Shows your donations and your kitty total.</span></div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="preloved" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">Pre-loved drops</p>
-          <h2 class="display">Good miles.<br>Fair price.</h2>
-        </div>
-        <p>Listings open soon. Here is how every pair will look: model, size, honest grade and a price that respects both sides.</p>
-      </div>
-      <div class="drop-grid">
-        <article class="drop">
-          <div class="pic photo">
-            <span class="tag">Grade A</span>
-            <svg viewBox="0 0 320 180" aria-hidden="true"><path d="M10 120 C 10 70, 50 40, 110 36 C 140 34, 160 52, 186 66 C 230 84, 280 90, 300 116 C 308 130, 296 142, 270 144 L 30 146 C 14 146, 10 136, 10 120 Z" fill="#1B1F1A"/><path d="M10 136 L 300 136 L 300 144 C 300 150, 294 152, 284 152 L 24 152 C 14 152, 10 146, 10 140 Z" fill="#1F6B4F"/><path d="M220 110 C 260 104, 282 110, 292 120" stroke="#F2B441" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
-          </div>
-          <div class="body">
-            <h3>ASICS GEL-NIMBUS 29</h3>
-            <div class="meta"><span>Women's</span><span>Road</span><span>Neutral</span></div>
-            <div class="price"><b>R3,800</b><small>New, listed on asics.com/za</small></div>
-            <p style="margin-top:14px"><a href="https://www.asics.com/za/en-za/gel-nimbus-29/p/1012C060-400.html" rel="noopener">View official listing</a></p>
-          </div>
-        </article>
-        <article class="drop">
-          <div class="pic photo">
-            <span class="tag" style="background:var(--clay)">Grade B</span>
-            <svg viewBox="0 0 320 180" aria-hidden="true"><path d="M10 120 C 10 70, 50 40, 110 36 C 140 34, 160 52, 186 66 C 230 84, 280 90, 300 116 C 308 130, 296 142, 270 144 L 30 146 C 14 146, 10 136, 10 120 Z" fill="#1F6B4F"/><path d="M10 136 L 300 136 L 300 144 C 300 150, 294 152, 284 152 L 24 152 C 14 152, 10 146, 10 140 Z" fill="#C8643B"/></svg>
-          </div>
-          <div class="body">
-            <h3>HOKA Clifton 11</h3>
-            <div class="meta"><span>Men's</span><span>Road</span><span>Daily training</span></div>
-            <div class="price"><b>R3,150</b><small>New, listed on hoka.com/en/za</small></div>
-            <p style="margin-top:14px"><a href="https://www.hoka.com/en/za/men-road/clifton-11/1176572.html" rel="noopener">View official listing</a></p>
-          </div>
-        </article>
-        <article class="drop">
-          <div class="pic photo">
-            <span class="tag" style="background:var(--ink)">Grade A+</span>
-            <svg viewBox="0 0 320 180" aria-hidden="true"><path d="M10 120 C 10 70, 50 40, 110 36 C 140 34, 160 52, 186 66 C 230 84, 280 90, 300 116 C 308 130, 296 142, 270 144 L 30 146 C 14 146, 10 136, 10 120 Z" fill="#F2B441"/><path d="M10 136 L 300 136 L 300 144 C 300 150, 294 152, 284 152 L 24 152 C 14 152, 10 146, 10 140 Z" fill="#1B1F1A"/></svg>
-          </div>
-          <div class="body">
-            <h3>Nike Pegasus 41</h3>
-            <div class="meta"><span>Women's</span><span>Road</span><span>Daily training</span></div>
-            <div class="price"><b>See store</b><small>New, prices on nike.com/za</small></div>
-            <p style="margin-top:14px"><a href="https://www.nike.com/za/w/womens-road-running-3qxw3z5e1x6" rel="noopener">View official listings</a></p>
-          </div>
-        </article>
-      </div>
-      <p class="example-note">The photos are from free-to-use stock. The shoes above are real models linked to official South African stores. The grades (A, B, A+) show how used pairs will be rated. Pre-loved prices and seller photos appear once real listings go live.</p>
-    </div>
-  </section>
-
-  <section id="how" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">How it works</p>
-          <h2 class="display">Donate or<br>load to resell.</h2>
-        </div>
-        <p>Two routes, one goal: keep running shoes out of landfill and get a good pair onto a new runner's feet.</p>
-      </div>
-      <figure class="fig"><img src="img/landfill-shoe-pile.svg" alt="Pile of discarded running shoes at a landfill site" width="1200" height="600"></figure>
-      <div class="guides">
-        <article class="guide">
-          <span class="k">Donate, free</span>
-          <h3>Book it, we collect it</h3>
-          <p>Donating costs you nothing. Book a donation, name your running club on the form, and we send a courier. We clean and grade every pair, then list it for auction. You are credited on the listing.</p>
-        </article>
-        <article class="guide">
-          <span class="k">Load to resell</span>
-          <h3>Sell it through auction</h3>
-          <p>Load a pair you want to sell and we handle the clean, grade and listing. The reserve is cost plus 5%, and the cost breakdown is shown on every lot so you can see where the money goes.</p>
-        </article>
-        <article class="guide">
-          <span class="k">For new runners</span>
-          <h3>Cheaper first pair</h3>
-          <p>New runners buy their first pair from auction for less than retail. Auctions are the cheapest route in, and each sale keeps a pair out of landfill.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="auction" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">Auction and transparency</p>
-          <h2 class="display">Every lot<br>shows its cost.</h2>
-        </div>
-        <p>Bidding opens at launch. The numbers below are examples, not final prices.</p>
-      </div>
-      <div class="flow">
-        <div><b>01</b><p><strong>Book.</strong> Choose donate or load to resell. Name your running club on the form.</p></div>
-        <div><b>02</b><p><strong>Collect.</strong> Our courier collects the pair. It costs you nothing to donate.</p></div>
-        <div><b>03</b><p><strong>Clean and grade.</strong> Each pair is cleaned, then graded for condition.</p></div>
-        <div><b>04</b><p><strong>Auction.</strong> The lot goes live with its grade, photos and cost breakdown.</p></div>
-      </div>
-      <div class="calc">
-        <div>
-          <p class="kicker" style="color:var(--sun)">Example reserve</p>
-          <h3 class="display" style="font-size:56px;margin-top:10px">Cost plus 5%</h3>
-          <p style="margin-top:14px;color:#C5D9CE">The reserve is the lowest price we will accept. It is set from our real cost, plus 5%. Nothing is hidden in the fee.</p>
-        </div>
-        <table>
-          <tr><td>Courier</td><td>R0 to you</td></tr>
-          <tr><td>Cleaning and grading (example)</td><td>R120</td></tr>
-          <tr><td>Listing and photos (example)</td><td>R80</td></tr>
-          <tr><td>Our cost (example)</td><td>R200</td></tr>
-          <tr><td>Reserve at cost plus 5%</td><td>R210</td></tr>
-          <tr class="total"><td>Lot reserve</td><td>R210</td></tr>
-        </table>
-      </div>
-      <div class="auction-grid" style="margin-top:30px">
-        <article class="lot">
-          <span class="tag">Example</span>
-          <h3>Donated pair</h3>
-          <div class="row"><span>Grade</span><b>Example B</b></div>
-          <div class="row"><span>Reserve</span><b>Example R210</b></div>
-          <div class="credit">Donor credited on this listing. Club: example run club.</div>
-        </article>
-        <article class="lot">
-          <span class="tag">Example</span>
-          <h3>Loaded to resell</h3>
-          <div class="row"><span>Grade</span><b>Example A</b></div>
-          <div class="row"><span>Reserve</span><b>Example R350</b></div>
-          <div class="credit">Seller named on the listing. Fees shown before you confirm.</div>
-        </article>
-        <article class="lot">
-          <span class="tag">Example</span>
-          <h3>New runner's first pair</h3>
-          <div class="row"><span>Grade</span><b>Example A+</b></div>
-          <div class="row"><span>Retail</span><b>See store</b></div>
-          <div class="credit">Bidding opens at launch.</div>
-        </article>
-      </div>
-      <p class="example-note">All prices and lots on this page are examples to show the format. Final fees, reserves and the auction rules are confirmed before launch.</p>
-    </div>
-  </section>
-
-  <section id="shoes" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">Official stores</p>
-          <h2 class="display">Start with<br>a real shoe.</h2>
-        </div>
-        <p>We point you to the brands' own South African stores. Prices change, so check the live page before you buy.</p>
-      </div>
-      <div class="drop-grid">
-        <article class="drop">
-          <div class="body">
-            <h3>ASICS GEL-NIMBUS 29</h3>
-            <div class="meta"><span>Women's</span><span>Road</span><span>Neutral</span><span>Maximum cushion</span></div>
-            <div class="price"><b>R3,800</b><small>Listed on asics.com/za</small></div>
-            <p style="margin-top:16px"><a href="https://www.asics.com/za/en-za/gel-nimbus-29/p/1012C060-400.html" rel="noopener">View on ASICS South Africa</a></p>
-          </div>
-        </article>
-        <article class="drop">
-          <div class="body">
-            <h3>HOKA Clifton 11</h3>
-            <div class="meta"><span>Men's</span><span>Road</span><span>Daily training</span></div>
-            <div class="price"><b>R3,150</b><small>Listed on hoka.com/en/za</small></div>
-            <p style="margin-top:16px"><a href="https://www.hoka.com/en/za/men-road/clifton-11/1176572.html" rel="noopener">View on HOKA South Africa</a></p>
-          </div>
-        </article>
-        <article class="drop">
-          <div class="body">
-            <h3>Nike road running</h3>
-            <div class="meta"><span>Women's</span><span>Road</span><span>Many models</span></div>
-            <div class="price"><b>See store</b><small>Prices on nike.com/za</small></div>
-            <p style="margin-top:16px"><a href="https://www.nike.com/za/w/womens-road-running-3qxw3z5e1x6" rel="noopener">View Nike women's road running (South Africa)</a></p>
-          </div>
-        </article>
-      </div>
-      <p class="example-note">Sole4ward is not affiliated with these brands and does not resell their shoes. Brand photos are not used on this site.</p>
-    </div>
-  </section>
-
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">The savings</p>
-          <h2 class="display">Same run.<br>Less spend.</h2>
-        </div>
-        <p>Retail price is taken from the brand's South African store at the time of checking. Pre-loved prices are set by real sales, not guessed.</p>
-      </div>
-      <div class="save">
-        <div class="save-card">
-          <div class="n">R3,800</div>
-          <p>ASICS GEL-NIMBUS 29, women's</p>
-          <small>Listed retail price on asics.com/za</small>
-        </div>
-        <div class="save-card">
-          <div class="n">Live soon</div>
-          <p>Pre-loved prices for the same model</p>
-          <small>Shown once real listings sell</small>
-        </div>
-        <div class="save-card">
-          <div class="n">Your call</div>
-          <p>What you do with the difference</p>
-          <small>Fuel, entry fees or your first race</small>
         </div>
       </div>
     </div>
   </section>
 
   <section id="waitlist" style="padding-top:0">
-    <div class="wrap join">
-      <div>
-        <p class="kicker">Join the crew</p>
-        <h2 class="display">Be first<br>on the list.</h2>
-        <ul>
-          <li>Early access to pre-loved drops</li>
-          <li>The fit quiz before anyone else</li>
-          <li>Club news and race-day offers</li>
-          <li>A Pass It Forward credit on your first donated pair</li>
-        </ul>
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Waiting lists</p>
+          <h2 class="display">Get on<br>the list.</h2>
+        </div>
+        <p>We are starting in South Africa. Both lists are open now. Bidding and club places open at launch.</p>
       </div>
-      <form class="waitlist" id="waitlist-form">
-        <h3>Get in</h3>
-        <label>Name
-          <input type="text" name="name" autocomplete="given-name" required>
-        </label>
-        <label>Email or WhatsApp
-          <input type="text" name="contact" autocomplete="email" required>
-        </label>
-<label>Country (required)
+      <div class="twocol" style="margin-top:0">
+        <form class="waitlist" id="waitlist-form">
+          <h3>New runners</h3>
+          <p class="form-note">For runners who want to bid on pre-loved running shoes.</p>
+          <label>Name
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>Email or WhatsApp
+            <input type="text" name="contact" required>
+          </label>
+          <label>Country (required)
           <select name="country" required>
             <option value="">Select your country</option><option>South Africa</option><option>Botswana</option><option>Eswatini</option><option>Kenya</option><option>Lesotho</option><option>Mozambique</option><option>Namibia</option><option>Nigeria</option><option>Zambia</option><option>Zimbabwe</option><option>United Kingdom</option><option>United States</option><option>Other</option>
           </select>
         </label>
-        <label>I'm here to
-          <select name="intent">
-            <option>Buy my first pair</option>
-            <option>Sell a pair I'm done with</option>
-            <option>Bring my run club in</option>
-            <option>Learn about fit</option>
+          <label>I'm here to
+            <select name="intent">
+              <option>Bid on pre-loved running shoes</option>
+              <option>Donate a pair</option>
+              <option>Get a fit check</option>
+            </select>
+          </label>
+          <button class="btn" type="submit">Join the runner list</button>
+          <p class="form-note" id="wl-msg" role="status" aria-live="polite">Your details are used only to contact you about Sole4ward.</p>
+        </form>
+        <form class="waitlist" id="club-wait-form">
+          <h3>Clubs</h3>
+          <p class="form-note">For running clubs that want one of the founding 50 places.</p>
+          <label>Club name
+            <input type="text" name="club" required>
+          </label>
+          <label>Host name
+            <input type="text" name="host" required>
+          </label>
+          <label>Host contact (WhatsApp or email)
+            <input type="text" name="contact" required>
+          </label>
+          <label>Town or area
+            <input type="text" name="town" required>
+          </label>
+          <label>Country (required)
+          <select name="country" required>
+            <option value="">Select your country</option><option>South Africa</option><option>Botswana</option><option>Eswatini</option><option>Kenya</option><option>Lesotho</option><option>Mozambique</option><option>Namibia</option><option>Nigeria</option><option>Zambia</option><option>Zimbabwe</option><option>United Kingdom</option><option>United States</option><option>Other</option>
           </select>
         </label>
-        <button class="btn" type="submit">Join the list</button>
-        <p class="form-note" id="wl-msg" role="status" aria-live="polite">Your details are only used to contact you about Sole4ward. Unsubscribe any time.</p>
-      </form>
-    </div>
-  </section>
-
-  <section id="guides" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker">SoleGuide</p>
-          <h2 class="display">Learn it<br>before you buy.</h2>
-        </div>
-        <p>Plain guides on fit, wear and starting out. Written for beginners, checked for accuracy.</p>
-      </div>
-      <div class="guides">
-        <article class="guide">
-          <span class="k">Fit 101</span>
-          <h3>Measure your foot at home</h3>
-          <p>Length, width, and why your size changes from one brand to the next.</p>
-          <a href="#fit">Read the guide</a>
-        </article>
-        <article class="guide">
-          <span class="k">Pre-loved</span>
-          <h3>Buy used without the guesswork</h3>
-          <p>What to check in photos, how to grade wear, and what to ask a seller.</p>
-          <a href="#preloved">Read the guide</a>
-        </article>
-        <article class="guide">
-          <span class="k">Starting out</span>
-          <h3>Eight weeks to your first 5k</h3>
-          <p>Walk, run, rest. A simple plan you can follow with your club.</p>
-          <a href="#clubs">Read the guide</a>
-        </article>
+          <button class="btn" type="submit">Join the club list</button>
+          <p class="form-note" id="club-msg" role="status" aria-live="polite">The full application is on the clubs page.</p>
+        </form>
       </div>
     </div>
   </section>
@@ -607,36 +555,33 @@
     <div class="foot-big" aria-hidden="true">SOLE<span class="four">4</span>WARD</div>
     <div class="foot-grid">
       <div>
-        <p>Every pair has miles left in it. Run far. Pass it forward.</p>
+        <p>Pre-loved running shoes, starting in South Africa. Every lot shows its cost and is listed as not brand-authenticated.</p>
       </div>
       <div>
         <h4>Explore</h4>
         <ul>
-          <li><a href="#fit">Fit</a></li>
-          <li><a href="#preloved">Pre-loved</a></li>
-          <li><a href="#clubs">Clubs</a></li>
-          <li><a href="#guides">SoleGuide</a></li>
+          <li><a href="#donate">Donate</a></li>
+          <li><a href="#new-runners">New runners</a></li>
+          <li><a href="auction.html">Auction</a></li>
+          <li><a href="clubs.html">Clubs</a></li>
         </ul>
       </div>
       <div>
-        <h4>Company</h4>
+        <h4>Contact</h4>
         <ul>
-          <li><a href="#waitlist">Join the list</a></li>
           <li><a href="mailto:hello@sole4ward.com">hello@sole4ward.com</a></li>
-          <li><a href="#top">Privacy</a></li>
-          <li><a href="#top">Terms</a></li>
+          <li><a href="#waitlist">Join the list</a></li>
         </ul>
       </div>
     </div>
     <div class="foot-base">
-      <span>&copy; 2026 Sole4ward. Pre-loved listings carry condition grades and a return policy.</span>
+      <span>&copy; 2026 Sole4ward.</span>
       <span>Not medical advice. See a physio or doctor for injuries.</span>
     </div>
   </div>
 </footer>
 
 <script>
-
   var SB_URL = 'https://jditarqteabtdsdtmqyw.supabase.co/rest/v1/', SB_KEY = 'sb_publishable_VqfRMoAHSGT0LGFtsi8UGQ_OQPmdwnM';
   function sbInsert(table, row) {
     return fetch(SB_URL + table, {
@@ -646,20 +591,33 @@
     }).then(function (r) { if (!r.ok) throw new Error('save failed'); return r.json(); });
   }
 
-  document.getElementById('waitlist-form').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var f = e.target, msg = document.getElementById('wl-msg'), btn = f.querySelector('button[type=submit]');
-    btn.disabled = true; msg.textContent = 'Adding you...';
-    try {
+  function bindSignup(formId, msgId, build) {
+    var form = document.getElementById(formId);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, msg = document.getElementById(msgId), btn = f.querySelector('button[type=submit]');
       var country = f.country.value;
-      await sbInsert('waitlist', { name: f.name.value, contact: f.contact.value, interest: f.intent.value + ' | Country: ' + country });
-      f.reset();
-      msg.textContent = country === 'South Africa'
-        ? 'You are on the list. We will be in touch soon.'
-        : 'You are on the list. We are starting in South Africa. We will advise you once the rollout reaches ' + country + '.';
-    } catch (err) {
-      msg.textContent = 'Something went wrong. Please try again.'; btn.disabled = false;
-    }
+      btn.disabled = true; msg.textContent = 'Adding you...';
+      sbInsert('waitlist', build(f, country)).then(function () {
+        f.reset();
+        msg.textContent = country === 'South Africa'
+          ? 'You are on the list. We will be in touch soon.'
+          : 'You are on the list. We are starting in South Africa. We will advise you once the rollout reaches ' + country + '.';
+        btn.disabled = false;
+      }).catch(function () {
+        msg.textContent = 'Something went wrong. Please try again.'; btn.disabled = false;
+      });
+    });
+  }
+
+  bindSignup('waitlist-form', 'wl-msg', function (f, country) {
+    return { name: f.name.value, contact: f.contact.value, interest: 'Runner list | ' + f.intent.value + ' | Country: ' + country };
+  });
+  bindSignup('fit-form', 'fit-msg', function (f, country) {
+    return { name: f.name.value, contact: f.contact.value, interest: 'Fit check | runs: ' + f.running.value + ' | weekly: ' + f.weekly.value + ' | width: ' + f.width.value + ' | Country: ' + country };
+  });
+  bindSignup('club-wait-form', 'club-msg', function (f, country) {
+    return { name: f.host.value, contact: f.contact.value, interest: 'Club list | Club: ' + f.club.value + ' | Town: ' + f.town.value + ' | Country: ' + country };
   });
 </script>
 </body>
