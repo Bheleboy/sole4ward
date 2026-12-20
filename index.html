@@ -411,7 +411,7 @@
           <p class="kicker">Auction and transparency</p>
           <h2 class="display">Every lot<br>shows its cost.</h2>
         </div>
-        <p>Bidding is shown as a preview. It opens when the auction platform is live, and the numbers below are an example, not final prices.</p>
+        <p>Bidding opens at launch. The numbers below are examples, not final prices.</p>
       </div>
       <div class="flow">
         <div><b>01</b><p><strong>Book.</strong> Choose donate or load to resell. Name your running club on the form.</p></div>
@@ -436,25 +436,25 @@
       </div>
       <div class="auction-grid" style="margin-top:30px">
         <article class="lot">
-          <span class="tag">Preview</span>
+          <span class="tag">Example</span>
           <h3>Donated pair</h3>
           <div class="row"><span>Grade</span><b>Example B</b></div>
           <div class="row"><span>Reserve</span><b>Example R210</b></div>
           <div class="credit">Donor credited on this listing. Club: example run club.</div>
         </article>
         <article class="lot">
-          <span class="tag">Preview</span>
+          <span class="tag">Example</span>
           <h3>Loaded to resell</h3>
           <div class="row"><span>Grade</span><b>Example A</b></div>
           <div class="row"><span>Reserve</span><b>Example R350</b></div>
           <div class="credit">Seller named on the listing. Fees shown before you confirm.</div>
         </article>
         <article class="lot">
-          <span class="tag">Preview</span>
+          <span class="tag">Example</span>
           <h3>New runner's first pair</h3>
           <div class="row"><span>Grade</span><b>Example A+</b></div>
           <div class="row"><span>Retail</span><b>See store</b></div>
-          <div class="credit">Bids open when the platform is live.</div>
+          <div class="credit">Bidding opens at launch.</div>
         </article>
       </div>
       <p class="example-note">All prices and lots on this page are examples to show the format. Final fees, reserves and the auction rules are confirmed before launch.</p>
@@ -549,6 +549,11 @@
         <label>Email or WhatsApp
           <input type="text" name="contact" autocomplete="email" required>
         </label>
+<label>Country (required)
+          <select name="country" required>
+            <option value="">Select your country</option><option>South Africa</option><option>Botswana</option><option>Eswatini</option><option>Kenya</option><option>Lesotho</option><option>Mozambique</option><option>Namibia</option><option>Nigeria</option><option>Zambia</option><option>Zimbabwe</option><option>United Kingdom</option><option>United States</option><option>Other</option>
+          </select>
+        </label>
         <label>I'm here to
           <select name="intent">
             <option>Buy my first pair</option>
@@ -617,7 +622,7 @@
         <h4>Company</h4>
         <ul>
           <li><a href="#waitlist">Join the list</a></li>
-          <li><a href="#top">Contact</a></li>
+          <li><a href="mailto:hello@sole4ward.com">hello@sole4ward.com</a></li>
           <li><a href="#top">Privacy</a></li>
           <li><a href="#top">Terms</a></li>
         </ul>
@@ -646,8 +651,12 @@
     var f = e.target, msg = document.getElementById('wl-msg'), btn = f.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = 'Adding you...';
     try {
-      await sbInsert('waitlist', { name: f.name.value, contact: f.contact.value, interest: f.intent.value });
-      f.reset(); msg.textContent = 'You are on the list. We will be in touch soon.';
+      var country = f.country.value;
+      await sbInsert('waitlist', { name: f.name.value, contact: f.contact.value, interest: f.intent.value + ' | Country: ' + country });
+      f.reset();
+      msg.textContent = country === 'South Africa'
+        ? 'You are on the list. We will be in touch soon.'
+        : 'You are on the list. We are starting in South Africa. We will advise you once the rollout reaches ' + country + '.';
     } catch (err) {
       msg.textContent = 'Something went wrong. Please try again.'; btn.disabled = false;
     }

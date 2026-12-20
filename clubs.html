@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Partner your running club - Sole4ward</title>
-<meta name="description" content="Founding 50 running clubs. Earn 60% of the profit above reserve on every lot from your club, plus a Partner Badge for your socials and website.">
+<meta name="description" content="Founding 50 partner clubs in South Africa. Earn 60% of the profit above reserve on every shoe from your club, plus a Partner Badge for your socials and website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -25,26 +25,26 @@
 <main class="wrap page">
   
 
-  <p class="kicker">Founding 50 running clubs</p>
+  <p class="kicker">Founding 50 partner clubs, South Africa</p>
   <h1 class="display">Your club.<br>Your kitty.</h1>
-  <p class="lead">We're recruiting 50 running clubs, and no more. Every lot donated by your members or named to your club earns your kitty 60% of the profit above reserve. You also get a Partner Badge for your socials and website.</p>
+  <p class="lead">We are partnering with 50 running clubs in South Africa, and no more. Every shoe donated by your members or named to your club earns your kitty 60% of the profit above reserve. You also get a Partner Badge for your socials and website.</p>
 
   <section class="split">
     <div class="card">
       <h2>How the kitty works</h2>
       <table>
-        <tr><td>Cost of the lot (includes collection, cleaning and listing)</td><td>R200</td></tr>
+        <tr><td>Cost of shoe (collection, cleaning and listing)</td><td>R200</td></tr>
         <tr><td>Reserve (cost plus 5%)</td><td>R210</td></tr>
         <tr><td>Sold at</td><td>R260</td></tr>
         <tr><td>Profit above reserve</td><td>R50</td></tr>
         <tr class="total"><td>Your club kitty (60%)</td><td>R30</td></tr>
       </table>
-      <p class="hint">Example only. A lot that sells at its reserve earns nothing above it, so the kitty pays only when a lot beats its reserve. Delivery is paid by the buyer at cost and is not part of the kitty.</p>
+      <p class="hint">Example only. A shoe that sells at its reserve earns nothing above it, so the kitty pays only when a shoe sells above its reserve. Delivery is paid by the buyer at cost and is not part of the kitty.</p>
     </div>
     <div class="card">
       <h2>What your club gets</h2>
       <ul class="ticks">
-        <li>60% of the profit above reserve on every lot from your club, paid into your kitty</li>
+        <li>60% of the profit above reserve on every shoe from your club, paid into your kitty</li>
         <li>A Partner Badge for your socials and your club page</li>
         <li>A club page showing your donations and kitty total</li>
         <li>A quarterly feature for the club that moves the most pairs</li>
@@ -60,7 +60,7 @@
 
   <section class="card" id="apply">
     <h2>Apply for your club</h2>
-    <p class="hint">Applications are reviewed in order. Once 50 clubs are onboarded, the list closes.</p>
+    <p class="hint">We are starting in South Africa. Applications are reviewed in order, and the list closes once 50 clubs are onboarded.</p>
     <form id="apply-form">
       <div class="two">
         <label>Club name
@@ -91,10 +91,15 @@
           </select>
         </label>
       </div>
+<label>Country (required)
+          <select name="country" required>
+            <option value="">Select your country</option><option>South Africa</option><option>Botswana</option><option>Eswatini</option><option>Kenya</option><option>Lesotho</option><option>Mozambique</option><option>Namibia</option><option>Nigeria</option><option>Zambia</option><option>Zimbabwe</option><option>United Kingdom</option><option>United States</option><option>Other</option>
+          </select>
+        </label>
       <label>Where would members drop pairs?
         <textarea name="dropoff" rows="2" placeholder="e.g. Saturday run, host's home, partner shop"></textarea>
       </label>
-      <label class="check"><input type="checkbox" name="terms" required> The club agrees to the 60% kitty share on lots named to it, the Partner Badge and the host role described above.</label>
+      <label class="check"><input type="checkbox" name="terms" required> The club agrees to the 60% kitty share on shoes named to it, the Partner Badge and the host role described above.</label>
       <button class="btn" type="submit">Apply for the founding 50</button>
       <p class="form-note" id="apply-msg" role="status" aria-live="polite"></p>
     </form>
@@ -119,13 +124,17 @@
     e.preventDefault();
     var f = e.target, msg = document.getElementById('apply-msg'), btn = f.querySelector('button[type=submit]');
     btn.disabled = true; msg.textContent = 'Sending your application...';
+    var country = f.country.value;
     try {
       await sbInsert('clubs', {
         name: f.club.value, instagram: f.instagram.value || null, host_name: f.host.value || null,
-        host_whatsapp: f.whatsapp.value || null, area: f.area.value || null,
+        host_whatsapp: f.whatsapp.value || null, area: (f.area.value || '') + ' | Country: ' + country,
         member_count: parseInt(f.members.value, 10) || null, drop_off_point: f.dropoff.value || null
       });
-      f.reset(); msg.textContent = 'Application received. We will be in touch to confirm your founding place.';
+      f.reset();
+      msg.textContent = country === 'South Africa'
+        ? 'Application received. We will be in touch to confirm your founding place.'
+        : 'Application received. We are starting in South Africa. We will advise you once the rollout reaches ' + country + '.';
     } catch (err) {
       msg.textContent = 'Something went wrong. Please try again.'; btn.disabled = false;
     }
