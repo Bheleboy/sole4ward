@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auction - Sole4ward</title>
+<meta name="description" content="Running shoes sold at auction. Every lot shows its full cost, reserve and club kitty. Listed as not brand-authenticated.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="wordmark logo" href="index.html" aria-label="Sole4ward home">SOLE<span class="four">4</span>WARD</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="donate.html">Donate</a>
+      <a href="clubs.html">Clubs</a>
+      <a class="btn small" href="#lots">See lots</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page" id="lots">
+  <p class="notice" role="note"><b>Preview.</b> Bidding is not live. Lots and numbers are examples. Bids are not stored until the backend is connected.</p>
+
+  <p class="kicker">Auction</p>
+  <h1 class="display">Every lot<br>shows its cost.</h1>
+  <p class="lead">Each lot shows exactly what it cost us, including collection, cleaning and listing. The reserve is cost plus 5%. Anything above the reserve is shown as profit, and 60% of that profit goes to the club named on the lot, if there is one.</p>
+  <p class="hint"><b>Not brand-authenticated.</b> Photos show the actual pair. Condition notes describe what we see, not where the pair came from.</p>
+
+  <div class="lots">
+
+    <article class="lot">
+      <div class="photo" style="background-image:url('img/used-grey-pink-female.jpg')" role="img" aria-label="Grey and pink running shoes, worn"></div>
+      <div class="lot-body">
+        <span class="tag">Example lot</span>
+        <h3>Grey and pink runner</h3>
+        <p class="grade">Condition: Good, normal wear. Women's, UK 6.</p>
+        <table>
+          <tr><td>Cost (collection, cleaning, listing)</td><td>R200</td></tr>
+          <tr><td>Reserve (cost plus 5%)</td><td>R210</td></tr>
+          <tr><td>Current bid (example)</td><td>R240</td></tr>
+          <tr><td>Profit above reserve</td><td>R30</td></tr>
+          <tr><td>Club kitty, 60% (Example Club)</td><td>R18</td></tr>
+        </table>
+        <div class="bid">
+          <label>Your bid (min R250)
+            <input type="number" min="250" placeholder="250" disabled>
+          </label>
+          <button class="btn" type="button" disabled>Bidding opens soon</button>
+        </div>
+        <p class="fine">Buyer pays delivery at cost, added at checkout.</p>
+      </div>
+    </article>
+
+    <article class="lot">
+      <div class="photo" style="background-image:url('img/used-blue-green-runner.jpg')" role="img" aria-label="Blue and green running shoes, used"></div>
+      <div class="lot-body">
+        <span class="tag">Example lot</span>
+        <h3>Blue and green runner</h3>
+        <p class="grade">Condition: Worn, still usable for walking or light runs. Men's, UK 9.</p>
+        <table>
+          <tr><td>Cost (collection, cleaning, listing)</td><td>R220</td></tr>
+          <tr><td>Reserve (cost plus 5%)</td><td>R231</td></tr>
+          <tr><td>Current bid (example)</td><td>R231</td></tr>
+          <tr><td>Profit above reserve</td><td>R0</td></tr>
+          <tr><td>Club kitty, 60%</td><td>R0</td></tr>
+        </table>
+        <div class="bid">
+          <label>Your bid (min R232)
+            <input type="number" min="232" placeholder="232" disabled>
+          </label>
+          <button class="btn" type="button" disabled>Bidding opens soon</button>
+        </div>
+        <p class="fine">Buyer pays delivery at cost, added at checkout.</p>
+      </div>
+    </article>
+
+    <article class="lot">
+      <div class="photo" style="background-image:url('img/used-nike-invincible-run3.jpg')" role="img" aria-label="Grey and orange running shoe, close-up"></div>
+      <div class="lot-body">
+        <span class="tag">Example lot</span>
+        <h3>Grey and orange runner</h3>
+        <p class="grade">Condition: Good, normal wear. Unisex, UK 8.</p>
+        <table>
+          <tr><td>Cost (collection, cleaning, listing)</td><td>R260</td></tr>
+          <tr><td>Reserve (cost plus 5%)</td><td>R273</td></tr>
+          <tr><td>Current bid (example)</td><td>R300</td></tr>
+          <tr><td>Profit above reserve</td><td>R27</td></tr>
+          <tr><td>Club kitty, 60%</td><td>R16</td></tr>
+        </table>
+        <div class="bid">
+          <label>Your bid (min R274)
+            <input type="number" min="274" placeholder="274" disabled>
+          </label>
+          <button class="btn" type="button" disabled>Bidding opens soon</button>
+        </div>
+        <p class="fine">Buyer pays delivery at cost, added at checkout.</p>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="hint">Example figures only. Final reserves, fees and auction rules are confirmed before launch.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p>&copy; 2026 Sole4ward. Every lot is listed as not brand-authenticated.</p></div>
+</footer>
+</body>
+</html>

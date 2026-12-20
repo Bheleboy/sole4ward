@@ -1,0 +1,45 @@
+<svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pile of discarded running shoes at a landfill site">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9E4D8"/>
+      <stop offset="1" stop-color="#F6F2EA"/>
+    </linearGradient>
+    <symbol id="shoe" viewBox="0 0 120 60">
+      <path d="M4 40 C4 18 22 10 46 12 L70 18 C90 22 112 28 116 40 L116 48 C116 52 112 54 108 54 L10 54 C6 54 4 50 4 46 Z" />
+      <rect x="4" y="44" width="112" height="10" rx="4" fill="#1B1F1A" opacity="0.55"/>
+    </symbol>
+  </defs>
+  <rect width="1200" height="600" fill="url(#sky)"/>
+  <!-- distant hills and bins -->
+  <path d="M0 330 C180 260 320 290 460 300 C620 312 760 250 940 280 C1060 300 1140 270 1200 290 L1200 600 L0 600 Z" fill="#C9C0AE"/>
+  <g fill="#5B6B63" opacity="0.6">
+    <rect x="980" y="230" width="70" height="90" rx="6"/>
+    <rect x="1070" y="240" width="60" height="80" rx="6"/>
+    <rect x="130" y="250" width="66" height="84" rx="6"/>
+  </g>
+  <!-- ground -->
+  <path d="M0 420 C260 390 520 430 800 410 C960 398 1080 420 1200 405 L1200 600 L0 600 Z" fill="#9C8F7A"/>
+  <!-- pile of shoes -->
+  <g>
+    <use href="#shoe" x="250" y="330" width="150" height="75" fill="#1F6B4F"/>
+    <use href="#shoe" x="380" y="300" width="160" height="80" fill="#C8643B"/>
+    <use href="#shoe" x="520" y="290" width="150" height="75" fill="#F6F2EA"/>
+    <use href="#shoe" x="640" y="310" width="160" height="80" fill="#1B1F1A"/>
+    <use href="#shoe" x="790" y="330" width="150" height="75" fill="#F2B441"/>
+    <use href="#shoe" x="330" y="390" width="150" height="75" fill="#F6F2EA"/>
+    <use href="#shoe" x="470" y="380" width="160" height="80" fill="#5B6B63"/>
+    <use href="#shoe" x="620" y="385" width="150" height="75" fill="#1F6B4F"/>
+    <use href="#shoe" x="760" y="395" width="160" height="80" fill="#C8643B"/>
+    <use href="#shoe" x="420" y="460" width="160" height="80" fill="#F2B441"/>
+    <use href="#shoe" x="580" y="470" width="150" height="75" fill="#1B1F1A"/>
+    <use href="#shoe" x="700" y="480" width="160" height="80" fill="#F6F2EA"/>
+  </g>
+  <!-- loose shoes on the ground -->
+  <use href="#shoe" x="150" y="480" width="140" height="70" fill="#C8643B"/>
+  <use href="#shoe" x="900" y="500" width="140" height="70" fill="#1F6B4F"/>
+  <use href="#shoe" x="1010" y="470" width="130" height="65" fill="#F2B441"/>
+  <!-- caption band -->
+  <rect x="0" y="0" width="1200" height="0" fill="none"/>
+  <text x="600" y="70" text-anchor="middle" font-family="Anton, Arial Narrow, Impact, sans-serif" font-size="64" fill="#1B1F1A" letter-spacing="2">EVERY PAIR HAS MILES LEFT</text>
+  <text x="600" y="110" text-anchor="middle" font-family="Inter Tight, system-ui, sans-serif" font-size="24" font-weight="700" fill="#5B6B63">Good running shoes end up in landfill. We keep them out.</text>
+</svg>

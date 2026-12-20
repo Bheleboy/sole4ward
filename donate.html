@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Donate a pair - Sole4ward</title>
+<meta name="description" content="Book a free collection. We clean, grade and auction your pair. Name your running club and it earns 60% of the profit above reserve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="wordmark logo" href="index.html" aria-label="Sole4ward home">SOLE<span class="four">4</span>WARD</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="auction.html">Auction</a>
+      <a href="clubs.html">Clubs</a>
+      <a class="btn small" href="donate.html">Donate a pair</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+  
+
+  <p class="kicker">Donate a pair</p>
+  <h1 class="display">Free collection.<br>We do the rest.</h1>
+  <p class="lead">You pay nothing. We collect the pair from your address, clean it, grade it and auction it. Each lot shows its full cost, so you can see exactly where the money goes. You get credit on the listing, not cash.</p>
+
+  <div class="steps">
+    <div><b>1</b><p>Book a collection with the form below.</p></div>
+    <div><b>2</b><p>We collect, clean and grade the pair.</p></div>
+    <div><b>3</b><p>It goes to auction with its costs and reserve shown.</p></div>
+    <div><b>4</b><p>You are credited on the listing. If you named a club, it earns 60% of the profit above reserve.</p></div>
+  </div>
+
+  <form class="card-form" id="donate-form">
+    <h2>Your pair</h2>
+    <label>Brand and model (if you know it)
+      <input type="text" name="model" placeholder="e.g. ASICS GEL-NIMBUS 22">
+    </label>
+    <div class="two">
+      <label>UK size
+        <input type="text" name="size" required>
+      </label>
+      <label>Gender
+        <select name="gender">
+          <option>Women's</option>
+          <option>Men's</option>
+          <option>Unisex or kids</option>
+        </select>
+      </label>
+    </div>
+    <label>Honest condition
+      <select name="condition" required>
+        <option value="">Choose</option>
+        <option>Like new, barely run</option>
+        <option>Good, normal wear</option>
+        <option>Worn, still usable for walking or light runs</option>
+        <option>Heavily worn</option>
+      </select>
+    </label>
+    <label>Photos (optional, helps grading)
+      <input type="file" name="photos" accept="image/*" multiple>
+    </label>
+
+    <h2>Your collection</h2>
+    <div class="two">
+      <label>Your name
+        <input type="text" name="name" autocomplete="name" required>
+      </label>
+      <label>WhatsApp or email
+        <input type="text" name="contact" autocomplete="tel" required>
+      </label>
+    </div>
+    <label>Collection address
+      <textarea name="address" rows="3" required></textarea>
+    </label>
+
+    <h2>Your running club</h2>
+    <label>Club
+      <select name="club" id="club-select">
+        <option value="">I don't run with a club</option>
+        <option value="not-listed">My club is not listed</option>
+      </select>
+    </label>
+    <p class="hint">If you name a club, it earns 60% of the profit above reserve on this pair. Individuals do not earn a share.</p>
+
+    <div id="invite-box" class="invite" hidden>
+      <h3>Invite your club to Sole4ward</h3>
+      <p>Tell us how to reach your club. We'll research it and invite it once it has sent at least three donations from its members.</p>
+      <div class="two">
+        <label>Club name
+          <input type="text" name="invite_club">
+        </label>
+        <label>Club contact (name and WhatsApp)
+          <input type="text" name="invite_contact">
+        </label>
+      </div>
+      <label>Club Instagram handle (optional)
+        <input type="text" name="invite_instagram" placeholder="@yourclub">
+      </label>
+      <button type="button" class="btn line small" id="skip-invite">I don't know the club contact, skip this</button>
+    </div>
+
+    <label class="check"><input type="checkbox" name="terms" required> I understand I'm donating my pair for auction, I receive credit on the listing and no cash, and the pair is listed as not brand-authenticated.</label>
+
+    <button class="btn" type="submit">Book my free collection</button>
+    <p class="form-note" id="donate-msg" role="status" aria-live="polite"></p>
+  </form>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p>&copy; 2026 Sole4ward. Every lot is listed as not brand-authenticated. Condition notes describe what we see, not origin.</p></div>
+</footer>
+
+<script>
+
+  var SB_URL = 'https://jditarqteabtdsdtmqyw.supabase.co/rest/v1/', SB_KEY = 'sb_publishable_VqfRMoAHSGT0LGFtsi8UGQ_OQPmdwnM';
+  function sbInsert(table, row) {
+    return fetch(SB_URL + table, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+      body: JSON.stringify(row)
+    }).then(function (r) { if (!r.ok) throw new Error('save failed'); return r.json(); });
+  }
+
+  // Club list is empty until founding clubs are onboarded.
+  var invite = document.getElementById('invite-box');
+  document.getElementById('club-select').addEventListener('change', function (e) {
+    invite.hidden = e.target.value !== 'not-listed';
+  });
+  document.getElementById('donate-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var f = e.target, msg = document.getElementById('donate-msg'), btn = f.querySelector('button[type=submit]');
+    btn.disabled = true; msg.textContent = 'Booking your collection...';
+    try {
+      var club = f.club.value, inviteId = null;
+      if (club === 'not-listed' && f.invite_club.value) {
+        var inv = await sbInsert('club_invites', { club_name: f.invite_club.value, contact: f.invite_contact.value || null, instagram: f.invite_instagram.value || null });
+        inviteId = inv[0].id;
+      }
+      await sbInsert('donations', {
+        donor_name: f.name.value, donor_contact: f.contact.value, collection_address: f.address.value,
+        shoe_brand: null, shoe_model: f.model.value || null, shoe_size: f.size.value,
+        condition: f.condition.value, club_name_text: club === 'not-listed' ? (f.invite_club.value || null) : (club || null),
+        club_invite_id: inviteId, consent_not_authenticated: f.terms.checked
+      });
+      f.reset(); invite.hidden = true;
+      msg.textContent = 'Thanks. We have your collection request. We will WhatsApp or email you to book a courier.';
+    } catch (err) {
+      msg.textContent = 'Something went wrong saving your request. Please try again.';
+      btn.disabled = false;
+    }
+  });
+  document.getElementById('skip-invite').addEventListener('click', function () {
+    invite.hidden = true;
+    document.getElementById('club-select').value = '';
+  });
+</script>
+</body>
+</html>

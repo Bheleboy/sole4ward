@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Partner your running club - Sole4ward</title>
+<meta name="description" content="Founding 50 running clubs. Earn 60% of the profit above reserve on every lot from your club, plus a Partner Badge for your socials and website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="wordmark logo" href="index.html" aria-label="Sole4ward home">SOLE<span class="four">4</span>WARD</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="auction.html">Auction</a>
+      <a href="donate.html">Donate</a>
+      <a class="btn small" href="#apply">Apply for your club</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+  
+
+  <p class="kicker">Founding 50 running clubs</p>
+  <h1 class="display">Your club.<br>Your kitty.</h1>
+  <p class="lead">We're recruiting 50 running clubs, and no more. Every lot donated by your members or named to your club earns your kitty 60% of the profit above reserve. You also get a Partner Badge for your socials and website.</p>
+
+  <section class="split">
+    <div class="card">
+      <h2>How the kitty works</h2>
+      <table>
+        <tr><td>Cost of the lot (includes collection, cleaning and listing)</td><td>R200</td></tr>
+        <tr><td>Reserve (cost plus 5%)</td><td>R210</td></tr>
+        <tr><td>Sold at</td><td>R260</td></tr>
+        <tr><td>Profit above reserve</td><td>R50</td></tr>
+        <tr class="total"><td>Your club kitty (60%)</td><td>R30</td></tr>
+      </table>
+      <p class="hint">Example only. A lot that sells at its reserve earns nothing above it, so the kitty pays only when a lot beats its reserve. Delivery is paid by the buyer at cost and is not part of the kitty.</p>
+    </div>
+    <div class="card">
+      <h2>What your club gets</h2>
+      <ul class="ticks">
+        <li>60% of the profit above reserve on every lot from your club, paid into your kitty</li>
+        <li>A Partner Badge for your socials and your club page</li>
+        <li>A club page showing your donations and kitty total</li>
+        <li>A quarterly feature for the club that moves the most pairs</li>
+      </ul>
+      <h2>What we ask</h2>
+      <ul class="ticks">
+        <li>A named host who confirms donations from your members</li>
+        <li>A drop-off point or a Saturday collection bag, if you use one</li>
+        <li>Share your Partner Badge and donation link with members</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="apply">
+    <h2>Apply for your club</h2>
+    <p class="hint">Applications are reviewed in order. Once 50 clubs are onboarded, the list closes.</p>
+    <form id="apply-form">
+      <div class="two">
+        <label>Club name
+          <input type="text" name="club" required>
+        </label>
+        <label>Club Instagram handle
+          <input type="text" name="instagram" placeholder="@yourclub" required>
+        </label>
+      </div>
+      <div class="two">
+        <label>Host name
+          <input type="text" name="host" required>
+        </label>
+        <label>Host WhatsApp
+          <input type="text" name="whatsapp" required>
+        </label>
+      </div>
+      <div class="two">
+        <label>Town or area
+          <input type="text" name="area" required>
+        </label>
+        <label>Approximate members
+          <select name="members">
+            <option>Under 25</option>
+            <option>25 to 75</option>
+            <option>75 to 150</option>
+            <option>Over 150</option>
+          </select>
+        </label>
+      </div>
+      <label>Where would members drop pairs?
+        <textarea name="dropoff" rows="2" placeholder="e.g. Saturday run, host's home, partner shop"></textarea>
+      </label>
+      <label class="check"><input type="checkbox" name="terms" required> The club agrees to the 60% kitty share on lots named to it, the Partner Badge and the host role described above.</label>
+      <button class="btn" type="submit">Apply for the founding 50</button>
+      <p class="form-note" id="apply-msg" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap"><p>&copy; 2026 Sole4ward. Clubs are not affiliated with Sole4ward unless they are listed as partners.</p></div>
+</footer>
+<script>
+
+  var SB_URL = 'https://jditarqteabtdsdtmqyw.supabase.co/rest/v1/', SB_KEY = 'sb_publishable_VqfRMoAHSGT0LGFtsi8UGQ_OQPmdwnM';
+  function sbInsert(table, row) {
+    return fetch(SB_URL + table, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+      body: JSON.stringify(row)
+    }).then(function (r) { if (!r.ok) throw new Error('save failed'); return r.json(); });
+  }
+
+  document.getElementById('apply-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var f = e.target, msg = document.getElementById('apply-msg'), btn = f.querySelector('button[type=submit]');
+    btn.disabled = true; msg.textContent = 'Sending your application...';
+    try {
+      await sbInsert('clubs', {
+        name: f.club.value, instagram: f.instagram.value || null, host_name: f.host.value || null,
+        host_whatsapp: f.whatsapp.value || null, area: f.area.value || null,
+        member_count: parseInt(f.members.value, 10) || null, drop_off_point: f.dropoff.value || null
+      });
+      f.reset(); msg.textContent = 'Application received. We will be in touch to confirm your founding place.';
+    } catch (err) {
+      msg.textContent = 'Something went wrong. Please try again.'; btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

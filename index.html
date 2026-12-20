@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sole4ward - Every pair has miles left in it</title>
+<meta name="description" content="Find your fit, buy well, and pass your shoes on. Sole4ward is built for new runners and run clubs across South Africa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1B1F1A;
+    --green: #1F6B4F;
+    --green-deep: #154A37;
+    --clay: #C8643B;
+    --sun: #F2B441;
+    --paper: #F6F2EA;
+    --mist: #E4DED2;
+    --slate: #5B6B63;
+    --display: "Anton", "Arial Narrow", Impact, sans-serif;
+    --body: "Inter Tight", system-ui, -apple-system, Segoe UI, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--body); font-size: 17px; line-height: 1.55; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 22px; }
+
+  .display { font-family: var(--display); text-transform: uppercase; font-weight: 400; line-height: 0.95; }
+  .kicker { font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--clay); }
+
+  /* Wordmark: SOLE + 4 + WARD */
+  .wordmark { font-family: var(--display); text-transform: uppercase; color: var(--ink); letter-spacing: 0.01em; line-height: 1; text-decoration: none; display: inline-flex; align-items: baseline; }
+  .wordmark .four { color: var(--clay); font-size: 1.22em; margin: 0 0.02em; }
+  .wordmark:hover { text-decoration: none; }
+  .wordmark.on-dark { color: var(--paper); }
+  .wordmark.on-dark .four { color: var(--sun); }
+
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--green); color: var(--paper); padding: 16px 26px; border-radius: 999px; font-weight: 800; font-size: 16px; border: none; cursor: pointer; transition: transform 0.18s ease, background 0.18s ease; }
+  .btn:hover { background: var(--green-deep); color: var(--paper); text-decoration: none; transform: translateY(-2px); }
+  .btn.clay { background: var(--clay); }
+  .btn.clay:hover { background: #B5562F; }
+  .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+  .btn.line:hover { background: var(--ink); color: var(--paper); }
+  .btn.small { padding: 10px 18px; font-size: 14px; }
+  .btn.onDark { background: var(--paper); color: var(--green-deep); }
+  .btn.onDark:hover { background: var(--sun); color: var(--ink); }
+
+  header.nav { position: sticky; top: 0; z-index: 20; background: rgba(246,242,234,0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--mist); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .wordmark.logo { font-size: 28px; }
+  .nav-links { display: flex; gap: 26px; align-items: center; }
+  .nav-links a { color: var(--ink); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .nav-links a:hover { color: var(--green); text-decoration: none; }
+
+  /* Hero */
+  .hero { position: relative; padding: 72px 0 96px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(55% 50% at 90% 8%, rgba(242,180,65,0.28), transparent 70%), radial-gradient(45% 45% at 0% 100%, rgba(31,107,79,0.14), transparent 70%); }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(64px, 10.5vw, 160px); margin-top: 18px; }
+  .hero h1 .green { color: var(--green); }
+  .hero h1 .outline { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+  .lead { font-size: clamp(18px, 2vw, 21px); color: var(--slate); max-width: 540px; margin-top: 26px; font-weight: 500; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+
+  .hero-visual { position: relative; aspect-ratio: 1 / 1; }
+  .hero-visual svg { display: none; }
+  .hero-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 28px; box-shadow: 10px 10px 0 var(--ink); }
+  .drop-grid .drop .pic.photo svg { display: none; }
+  .drop-grid .drop .pic.photo { background-size: cover; background-position: center; }
+  .drop-grid .drop:nth-child(1) .pic.photo { background-image: url("img/used-grey-pink-female.jpg"); }
+  .drop-grid .drop:nth-child(2) .pic.photo { background-image: url("img/used-blue-green-runner.jpg"); }
+  .drop-grid .drop:nth-child(3) .pic.photo { background-image: url("img/used-nike-invincible-run3.jpg"); }
+  .fig { margin-bottom: 40px; border-radius: 28px; overflow: hidden; border: 1px solid var(--mist); }
+  .fig img { display: block; width: 100%; height: auto; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 30px; }
+  .flow div { background: #FFFDF8; border: 1px solid var(--mist); border-radius: 22px; padding: 26px 22px; }
+  .flow b { font-family: var(--display); font-weight: 400; font-size: 44px; color: var(--clay); line-height: 1; display: block; }
+  .flow p { color: var(--slate); margin-top: 10px; font-size: 15px; }
+  .calc { background: var(--ink); color: var(--paper); border-radius: 26px; padding: 36px 34px; margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; }
+  .calc table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .calc td { padding: 10px 0; border-bottom: 1px solid #2E352D; }
+  .calc td:last-child { text-align: right; font-weight: 800; }
+  .calc tr.total td { border-bottom: none; color: var(--sun); font-size: 20px; }
+  .auction-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .lot { background: #FFFDF8; border: 1px solid var(--mist); border-radius: 22px; padding: 24px; }
+  .lot .tag { display: inline-block; background: var(--sun); color: var(--ink); font-weight: 800; font-size: 12px; letter-spacing: 0.1em; padding: 6px 10px; border-radius: 8px; text-transform: uppercase; }
+  .lot h3 { font-family: var(--display); font-weight: 400; font-size: 32px; text-transform: uppercase; line-height: 1; margin-top: 14px; }
+  .lot .row { display: flex; justify-content: space-between; margin-top: 16px; font-size: 15px; }
+  .lot .row span { color: var(--slate); }
+  .lot .credit { margin-top: 14px; font-size: 14px; color: var(--green); font-weight: 700; }
+  .badge-card { display: inline-flex; align-items: center; gap: 12px; background: var(--green-deep); color: var(--paper); border-radius: 14px; padding: 12px 16px; margin-top: 18px; font-weight: 800; }
+  .badge-card b { font-family: var(--display); font-weight: 400; font-size: 26px; color: var(--sun); text-transform: uppercase; }
+  @media (max-width: 960px) { .flow, .auction-grid, .calc { grid-template-columns: 1fr; } }
+  .bib { position: absolute; background: var(--green); color: var(--paper); font-family: var(--display); font-size: 30px; line-height: 1; padding: 16px 20px; border-radius: 14px; transform: rotate(-5deg); box-shadow: 6px 6px 0 var(--ink); text-transform: uppercase; }
+  .bib.b1 { top: 6%; right: 2%; background: var(--clay); transform: rotate(6deg); }
+  .bib.b2 { bottom: 6%; left: 0; background: var(--sun); color: var(--ink); }
+
+  /* Marquee */
+  .marquee { background: var(--ink); color: var(--paper); overflow: hidden; white-space: nowrap; }
+  .marquee-track { display: inline-flex; gap: 40px; padding: 16px 0; animation: slide 26s linear infinite; }
+  .marquee-track span { font-family: var(--display); font-size: 32px; text-transform: uppercase; }
+  .marquee-track span::after { content: "/"; margin-left: 40px; color: var(--sun); }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Sections */
+  section { padding: 110px 0; }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; margin-bottom: 56px; }
+  .sec-head h2 { font-size: clamp(54px, 7.5vw, 112px); margin-top: 12px; }
+  .sec-head p { color: var(--slate); max-width: 400px; font-size: 16px; }
+
+  /* Route */
+  .route { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .route::before { content: ""; position: absolute; left: 8%; right: 8%; top: 44px; height: 4px; background: repeating-linear-gradient(90deg, var(--green) 0 14px, transparent 14px 26px); }
+  .stop .dot { width: 90px; height: 90px; border-radius: 50%; background: var(--paper); border: 4px solid var(--green); display: grid; place-items: center; font-family: var(--display); font-size: 34px; color: var(--green); position: relative; z-index: 1; }
+  .stop h3 { font-family: var(--display); font-weight: 400; font-size: 44px; text-transform: uppercase; margin-top: 26px; line-height: 1; }
+  .stop p { color: var(--slate); margin-top: 12px; max-width: 340px; }
+
+  /* Club */
+  .club { background: var(--green); color: var(--paper); border-radius: 32px; padding: 70px 60px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 50px; align-items: center; position: relative; overflow: hidden; }
+  .club::after { content: "4"; position: absolute; right: 2%; bottom: -80px; font-family: var(--display); font-size: 420px; color: rgba(242,180,65,0.14); line-height: 1; pointer-events: none; }
+  .club .kicker { color: var(--sun); }
+  .club h2 { font-size: clamp(50px, 6.5vw, 96px); margin-top: 12px; }
+  .club p.lead { color: #DCE8E1; margin-top: 20px; }
+  .perks { display: grid; gap: 14px; position: relative; z-index: 1; }
+  .perk { background: var(--green-deep); border-radius: 18px; padding: 22px 24px; display: flex; gap: 18px; align-items: center; border-left: 6px solid var(--sun); }
+  .perk.b { border-left-color: var(--clay); }
+  .perk.c { border-left-color: var(--paper); }
+  .perk .big { font-family: var(--display); font-size: 46px; line-height: 1; color: var(--sun); min-width: 70px; }
+  .perk.b .big { color: #E58A62; }
+  .perk.c .big { color: var(--paper); }
+  .perk strong { display: block; font-size: 18px; }
+  .perk span { color: #C5D9CE; font-size: 15px; }
+
+  /* Pre-loved cards */
+  .drop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .drop { background: #FFFDF8; border: 1px solid var(--mist); border-radius: 24px; overflow: hidden; position: relative; transition: transform 0.22s ease, box-shadow 0.22s ease; }
+  .drop:hover { transform: translateY(-6px); box-shadow: 0 18px 34px -20px rgba(27,31,26,0.4); }
+  .drop .pic { aspect-ratio: 4 / 3; background: var(--mist); position: relative; display: grid; place-items: center; }
+  .drop .pic svg { width: 78%; height: auto; }
+  .drop .tag { position: absolute; top: 14px; left: 14px; background: var(--green); color: var(--paper); font-weight: 800; font-size: 12px; letter-spacing: 0.1em; padding: 6px 10px; border-radius: 8px; text-transform: uppercase; }
+  .drop .body { padding: 22px 22px 24px; }
+  .drop h3 { font-family: var(--display); font-weight: 400; font-size: 32px; text-transform: uppercase; line-height: 1; }
+  .drop .meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; font-weight: 700; color: var(--slate); }
+  .drop .meta span { background: var(--paper); padding: 6px 10px; border-radius: 999px; }
+  .drop .price { margin-top: 16px; display: flex; justify-content: space-between; align-items: center; }
+  .drop .price b { font-family: var(--display); font-weight: 400; font-size: 34px; color: var(--green); }
+  .drop .price small { color: var(--slate); font-size: 13px; }
+  .example-note { margin-top: 22px; color: var(--slate); font-size: 14px; }
+
+  /* Savings */
+  .save { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .save-card { border-radius: 26px; padding: 36px 30px; background: var(--mist); }
+  .save-card:nth-child(2) { background: var(--green); color: var(--paper); }
+  .save-card:nth-child(3) { background: var(--clay); color: var(--paper); }
+  .save-card .n { font-family: var(--display); font-size: 92px; line-height: 0.9; }
+  .save-card p { margin-top: 14px; font-weight: 700; }
+  .save-card small { display: block; margin-top: 10px; opacity: 0.8; font-size: 13px; }
+
+  /* Join */
+  .join { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+  .join h2 { font-size: clamp(54px, 7vw, 104px); margin-top: 12px; }
+  .join ul { list-style: none; margin-top: 26px; display: grid; gap: 14px; }
+  .join li { display: flex; gap: 14px; font-weight: 700; }
+  .join li::before { content: "+"; font-family: var(--display); font-size: 26px; color: var(--clay); line-height: 1; }
+  form.waitlist { background: #FFFDF8; border: 1px solid var(--mist); border-radius: 28px; padding: 40px; display: grid; gap: 16px; }
+  form.waitlist h3 { font-family: var(--display); font-weight: 400; font-size: 44px; text-transform: uppercase; line-height: 1; }
+  form.waitlist label { font-size: 13px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; display: grid; gap: 8px; color: var(--slate); }
+  form.waitlist input, form.waitlist select { font: inherit; font-size: 16px; padding: 15px 16px; border-radius: 14px; border: 1.5px solid var(--mist); background: var(--paper); color: var(--ink); text-transform: none; font-weight: 500; letter-spacing: 0; }
+  form.waitlist input:focus, form.waitlist select:focus { outline: none; border-color: var(--green); }
+  form.waitlist .btn { justify-content: center; }
+  .form-note { font-size: 13px; color: var(--slate); }
+
+  /* SoleGuide */
+  .guides { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .guide { border-radius: 26px; padding: 34px 30px; min-height: 280px; display: flex; flex-direction: column; background: var(--ink); color: var(--paper); }
+  .guide:nth-child(2) { background: var(--green); }
+  .guide:nth-child(3) { background: var(--clay); }
+  .guide .k { font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sun); }
+  .guide h3 { font-family: var(--display); font-weight: 400; font-size: 40px; text-transform: uppercase; line-height: 0.98; margin-top: 16px; }
+  .guide p { color: #D6DDD6; margin-top: 14px; font-size: 15px; }
+  .guide a { margin-top: auto; padding-top: 22px; color: var(--sun); font-weight: 800; }
+
+  /* Footer */
+  footer { background: var(--ink); color: #C9D0C7; padding: 70px 0 40px; }
+  .foot-big { font-family: var(--display); font-size: clamp(90px, 20vw, 280px); line-height: 0.85; text-transform: uppercase; color: var(--paper); word-break: break-word; }
+  .foot-big .four { color: var(--sun); }
+  .foot-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 40px; margin-top: 40px; }
+  .foot-grid p { color: #AEB8AC; max-width: 340px; font-size: 15px; }
+  .foot-grid h4 { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #AEB8AC; margin-bottom: 14px; }
+  .foot-grid ul { list-style: none; display: grid; gap: 10px; font-weight: 600; }
+  .foot-grid a { color: var(--paper); }
+  .foot-base { margin-top: 50px; padding-top: 22px; border-top: 1px solid #2E352D; font-size: 13px; color: #8A9488; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media (max-width: 960px) {
+    .hero-grid, .club, .join { grid-template-columns: 1fr; }
+    .route, .drop-grid, .save, .guides, .foot-grid { grid-template-columns: 1fr; }
+    .route::before { display: none; }
+    .club { padding: 44px 28px; }
+    .nav-links a:not(.btn) { display: none; }
+    .bib { font-size: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .marquee-track { animation: none; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="wordmark logo" href="#top" aria-label="Sole4ward home">SOLE<span class="four">4</span>WARD</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#fit">Fit</a>
+      <a href="#preloved">Pre-loved</a>
+      <a href="#clubs">Clubs</a>
+      <a href="auction.html">Auction</a>
+      <a href="donate.html">Donate</a>
+      <a href="clubs.html">Clubs</a>
+      <a class="btn small" href="#waitlist">Join the list</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" style="padding-bottom:72px">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Sole4ward: running shoe fit, pre-loved and pass-it-forward, South Africa</p>
+        <h1 class="display">Every pair<br>has <span class="green">miles</span><br><span class="outline">left.</span></h1>
+        <p class="lead">Find your fit. Buy well. Pass it on when the miles are done. Built for new runners and the clubs that bring them in.</p>
+        <p class="lead" style="margin-top:14px;font-size:17px"><b>Featured shoe:</b> <a href="https://www.asics.com/za/en-za/gel-nimbus-29/p/1012C060-400.html" rel="noopener">ASICS GEL-NIMBUS 29</a>, listed at R3,800 on asics.com/za.</p>
+        <div class="actions">
+          <a class="btn" href="#fit">Find my fit</a>
+          <a class="btn line" href="#preloved">Browse pre-loved</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true"><img src="img/new-race-shoe-male.jpg" alt="">
+        <svg viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+          <path d="M20 420 C 90 360, 110 300, 180 300 S 300 380, 350 300 S 430 110, 460 60" fill="none" stroke="#1F6B4F" stroke-width="6" stroke-dasharray="2 16" stroke-linecap="round"/>
+          <circle cx="20" cy="420" r="14" fill="#1F6B4F"/>
+          <circle cx="460" cy="60" r="14" fill="#C8643B"/>
+          <g transform="translate(60 150) rotate(-8)">
+            <path d="M10 150 C 10 80, 60 40, 140 30 C 190 24, 220 60, 250 78 C 300 100, 360 110, 380 140 C 392 160, 380 178, 350 180 L 40 185 C 18 185, 10 170, 10 150 Z" fill="#1B1F1A"/>
+            <path d="M10 170 L 380 170 L 380 182 C 380 190, 372 194, 360 194 L 30 194 C 16 194, 10 186, 10 176 Z" fill="#1F6B4F"/>
+            <path d="M120 60 L 150 90 M150 52 L 180 82 M180 46 L 210 76" stroke="#F2B441" stroke-width="7" stroke-linecap="round"/>
+            <path d="M40 130 C 120 120, 220 120, 350 140" fill="none" stroke="#F6F2EA" stroke-width="8" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <div class="bib b1">Pre-loved<br>drop</div>
+        <div class="bib b2">Fit first.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Find your fit</span><span>Pre-loved</span><span>Pass it forward</span><span>Run clubs</span><span>New runners</span><span>Fair price</span><span>Find your fit</span><span>Pre-loved</span><span>Pass it forward</span><span>Run clubs</span><span>New runners</span><span>Fair price</span>
+    </div>
+  </div>
+
+  <section id="fit">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">The route</p>
+          <h2 class="display">Start<br>the run</h2>
+        </div>
+        <p>Three stops from your first step to passing your shoes on. Every stop keeps you running.</p>
+      </div>
+      <div class="route">
+        <div class="stop">
+          <div class="dot">01</div>
+          <h3>Find your fit</h3>
+          <p>A short quiz on your feet, terrain and budget. Get a shortlist and a sizing guide before you spend a rand.</p>
+        </div>
+        <div class="stop">
+          <div class="dot">02</div>
+          <h3>Buy well</h3>
+          <p>New or pre-loved. Every used pair shows size, model and an honest condition grade, with real photos.</p>
+        </div>
+        <div class="stop">
+          <div class="dot">03</div>
+          <h3>Pass it on</h3>
+          <p>Done with the miles? List it or drop it at your club. Get credit back and put a pair on someone else's feet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="clubs" style="padding-top:0">
+    <div class="wrap">
+      <div class="club">
+        <div>
+          <p class="kicker">For run clubs</p>
+          <h2 class="display">Bring the<br>crew in.</h2>
+          <p class="lead">Your members get a fit day, a discount code and a drop point for shoes that are ready to move. You get a club page, a reason to meet new runners, and a Pass It Forward board that shows where every pair went.</p>
+          <div class="actions" style="margin-top:30px">
+            <a class="btn onDark" href="#waitlist">Partner your club</a>
+          </div>
+        </div>
+        <div class="perks">
+          <div class="perk">
+            <div class="big">01</div>
+            <div><strong>Free fit day</strong><span>We bring the quiz and sizing guide to your Saturday run.</span></div>
+          </div>
+          <div class="perk b">
+            <div class="big">15%</div>
+            <div><strong>Member code</strong><span>A discount for every club member on their first pair.</span></div>
+          </div>
+          <div class="perk c">
+            <div class="big">R0</div>
+            <div><strong>Partner Badge</strong><span>Clubs that donate earn a badge for merch, marking them as responsible citizens who reuse, re-wear or upcycle running shoes.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preloved" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Pre-loved drops</p>
+          <h2 class="display">Good miles.<br>Fair price.</h2>
+        </div>
+        <p>Listings open soon. Here is how every pair will look: model, size, honest grade and a price that respects both sides.</p>
+      </div>
+      <div class="drop-grid">
+        <article class="drop">
+          <div class="pic photo">
+            <span class="tag">Grade A</span>
+            <svg viewBox="0 0 320 180" aria-hidden="true"><path d="M10 120 C 10 70, 50 40, 110 36 C 140 34, 160 52, 186 66 C 230 84, 280 90, 300 116 C 308 130, 296 142, 270 144 L 30 146 C 14 146, 10 136, 10 120 Z" fill="#1B1F1A"/><path d="M10 136 L 300 136 L 300 144 C 300 150, 294 152, 284 152 L 24 152 C 14 152, 10 146, 10 140 Z" fill="#1F6B4F"/><path d="M220 110 C 260 104, 282 110, 292 120" stroke="#F2B441" stroke-width="7" fill="none" stroke-linecap="round"/></svg>
+          </div>
+          <div class="body">
+            <h3>ASICS GEL-NIMBUS 29</h3>
+            <div class="meta"><span>Women's</span><span>Road</span><span>Neutral</span></div>
+            <div class="price"><b>R3,800</b><small>New, listed on asics.com/za</small></div>
+            <p style="margin-top:14px"><a href="https://www.asics.com/za/en-za/gel-nimbus-29/p/1012C060-400.html" rel="noopener">View official listing</a></p>
+          </div>
+        </article>
+        <article class="drop">
+          <div class="pic photo">
+            <span class="tag" style="background:var(--clay)">Grade B</span>
+            <svg viewBox="0 0 320 180" aria-hidden="true"><path d="M10 120 C 10 70, 50 40, 110 36 C 140 34, 160 52, 186 66 C 230 84, 280 90, 300 116 C 308 130, 296 142, 270 144 L 30 146 C 14 146, 10 136, 10 120 Z" fill="#1F6B4F"/><path d="M10 136 L 300 136 L 300 144 C 300 150, 294 152, 284 152 L 24 152 C 14 152, 10 146, 10 140 Z" fill="#C8643B"/></svg>
+          </div>
+          <div class="body">
+            <h3>HOKA Clifton 11</h3>
+            <div class="meta"><span>Men's</span><span>Road</span><span>Daily training</span></div>
+            <div class="price"><b>R3,150</b><small>New, listed on hoka.com/en/za</small></div>
+            <p style="margin-top:14px"><a href="https://www.hoka.com/en/za/men-road/clifton-11/1176572.html" rel="noopener">View official listing</a></p>
+          </div>
+        </article>
+        <article class="drop">
+          <div class="pic photo">
+            <span class="tag" style="background:var(--ink)">Grade A+</span>
+            <svg viewBox="0 0 320 180" aria-hidden="true"><path d="M10 120 C 10 70, 50 40, 110 36 C 140 34, 160 52, 186 66 C 230 84, 280 90, 300 116 C 308 130, 296 142, 270 144 L 30 146 C 14 146, 10 136, 10 120 Z" fill="#F2B441"/><path d="M10 136 L 300 136 L 300 144 C 300 150, 294 152, 284 152 L 24 152 C 14 152, 10 146, 10 140 Z" fill="#1B1F1A"/></svg>
+          </div>
+          <div class="body">
+            <h3>Nike Pegasus 41</h3>
+            <div class="meta"><span>Women's</span><span>Road</span><span>Daily training</span></div>
+            <div class="price"><b>See store</b><small>New, prices on nike.com/za</small></div>
+            <p style="margin-top:14px"><a href="https://www.nike.com/za/w/womens-road-running-3qxw3z5e1x6" rel="noopener">View official listings</a></p>
+          </div>
+        </article>
+      </div>
+      <p class="example-note">The photos are from free-to-use stock. The shoes above are real models linked to official South African stores. The grades (A, B, A+) show how used pairs will be rated. Pre-loved prices and seller photos appear once real listings go live.</p>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">How it works</p>
+          <h2 class="display">Donate or<br>load to resell.</h2>
+        </div>
+        <p>Two routes, one goal: keep running shoes out of landfill and get a good pair onto a new runner's feet.</p>
+      </div>
+      <figure class="fig"><img src="img/landfill-shoe-pile.svg" alt="Pile of discarded running shoes at a landfill site" width="1200" height="600"></figure>
+      <div class="guides">
+        <article class="guide">
+          <span class="k">Donate, free</span>
+          <h3>Book it, we collect it</h3>
+          <p>Donating costs you nothing. Book a donation, name your running club on the form, and we send a courier. We clean and grade every pair, then list it for auction. You are credited on the listing.</p>
+        </article>
+        <article class="guide">
+          <span class="k">Load to resell</span>
+          <h3>Sell it through auction</h3>
+          <p>Load a pair you want to sell and we handle the clean, grade and listing. The reserve is cost plus 5%, and the cost breakdown is shown on every lot so you can see where the money goes.</p>
+        </article>
+        <article class="guide">
+          <span class="k">For new runners</span>
+          <h3>Cheaper first pair</h3>
+          <p>New runners buy their first pair from auction for less than retail. Auctions are the cheapest route in, and each sale keeps a pair out of landfill.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="auction" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Auction and transparency</p>
+          <h2 class="display">Every lot<br>shows its cost.</h2>
+        </div>
+        <p>Bidding is shown as a preview. It opens when the auction platform is live, and the numbers below are an example, not final prices.</p>
+      </div>
+      <div class="flow">
+        <div><b>01</b><p><strong>Book.</strong> Choose donate or load to resell. Name your running club on the form.</p></div>
+        <div><b>02</b><p><strong>Collect.</strong> Our courier collects the pair. It costs you nothing to donate.</p></div>
+        <div><b>03</b><p><strong>Clean and grade.</strong> Each pair is cleaned, then graded for condition.</p></div>
+        <div><b>04</b><p><strong>Auction.</strong> The lot goes live with its grade, photos and cost breakdown.</p></div>
+      </div>
+      <div class="calc">
+        <div>
+          <p class="kicker" style="color:var(--sun)">Example reserve</p>
+          <h3 class="display" style="font-size:56px;margin-top:10px">Cost plus 5%</h3>
+          <p style="margin-top:14px;color:#C5D9CE">The reserve is the lowest price we will accept. It is set from our real cost, plus 5%. Nothing is hidden in the fee.</p>
+        </div>
+        <table>
+          <tr><td>Courier</td><td>R0 to you</td></tr>
+          <tr><td>Cleaning and grading (example)</td><td>R120</td></tr>
+          <tr><td>Listing and photos (example)</td><td>R80</td></tr>
+          <tr><td>Our cost (example)</td><td>R200</td></tr>
+          <tr><td>Reserve at cost plus 5%</td><td>R210</td></tr>
+          <tr class="total"><td>Lot reserve</td><td>R210</td></tr>
+        </table>
+      </div>
+      <div class="auction-grid" style="margin-top:30px">
+        <article class="lot">
+          <span class="tag">Preview</span>
+          <h3>Donated pair</h3>
+          <div class="row"><span>Grade</span><b>Example B</b></div>
+          <div class="row"><span>Reserve</span><b>Example R210</b></div>
+          <div class="credit">Donor credited on this listing. Club: example run club.</div>
+        </article>
+        <article class="lot">
+          <span class="tag">Preview</span>
+          <h3>Loaded to resell</h3>
+          <div class="row"><span>Grade</span><b>Example A</b></div>
+          <div class="row"><span>Reserve</span><b>Example R350</b></div>
+          <div class="credit">Seller named on the listing. Fees shown before you confirm.</div>
+        </article>
+        <article class="lot">
+          <span class="tag">Preview</span>
+          <h3>New runner's first pair</h3>
+          <div class="row"><span>Grade</span><b>Example A+</b></div>
+          <div class="row"><span>Retail</span><b>See store</b></div>
+          <div class="credit">Bids open when the platform is live.</div>
+        </article>
+      </div>
+      <p class="example-note">All prices and lots on this page are examples to show the format. Final fees, reserves and the auction rules are confirmed before launch.</p>
+    </div>
+  </section>
+
+  <section id="shoes" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">Official stores</p>
+          <h2 class="display">Start with<br>a real shoe.</h2>
+        </div>
+        <p>We point you to the brands' own South African stores. Prices change, so check the live page before you buy.</p>
+      </div>
+      <div class="drop-grid">
+        <article class="drop">
+          <div class="body">
+            <h3>ASICS GEL-NIMBUS 29</h3>
+            <div class="meta"><span>Women's</span><span>Road</span><span>Neutral</span><span>Maximum cushion</span></div>
+            <div class="price"><b>R3,800</b><small>Listed on asics.com/za</small></div>
+            <p style="margin-top:16px"><a href="https://www.asics.com/za/en-za/gel-nimbus-29/p/1012C060-400.html" rel="noopener">View on ASICS South Africa</a></p>
+          </div>
+        </article>
+        <article class="drop">
+          <div class="body">
+            <h3>HOKA Clifton 11</h3>
+            <div class="meta"><span>Men's</span><span>Road</span><span>Daily training</span></div>
+            <div class="price"><b>R3,150</b><small>Listed on hoka.com/en/za</small></div>
+            <p style="margin-top:16px"><a href="https://www.hoka.com/en/za/men-road/clifton-11/1176572.html" rel="noopener">View on HOKA South Africa</a></p>
+          </div>
+        </article>
+        <article class="drop">
+          <div class="body">
+            <h3>Nike road running</h3>
+            <div class="meta"><span>Women's</span><span>Road</span><span>Many models</span></div>
+            <div class="price"><b>See store</b><small>Prices on nike.com/za</small></div>
+            <p style="margin-top:16px"><a href="https://www.nike.com/za/w/womens-road-running-3qxw3z5e1x6" rel="noopener">View Nike women's road running (South Africa)</a></p>
+          </div>
+        </article>
+      </div>
+      <p class="example-note">Sole4ward is not affiliated with these brands and does not resell their shoes. Brand photos are not used on this site.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">The savings</p>
+          <h2 class="display">Same run.<br>Less spend.</h2>
+        </div>
+        <p>Retail price is taken from the brand's South African store at the time of checking. Pre-loved prices are set by real sales, not guessed.</p>
+      </div>
+      <div class="save">
+        <div class="save-card">
+          <div class="n">R3,800</div>
+          <p>ASICS GEL-NIMBUS 29, women's</p>
+          <small>Listed retail price on asics.com/za</small>
+        </div>
+        <div class="save-card">
+          <div class="n">Live soon</div>
+          <p>Pre-loved prices for the same model</p>
+          <small>Shown once real listings sell</small>
+        </div>
+        <div class="save-card">
+          <div class="n">Your call</div>
+          <p>What you do with the difference</p>
+          <small>Fuel, entry fees or your first race</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="waitlist" style="padding-top:0">
+    <div class="wrap join">
+      <div>
+        <p class="kicker">Join the crew</p>
+        <h2 class="display">Be first<br>on the list.</h2>
+        <ul>
+          <li>Early access to pre-loved drops</li>
+          <li>The fit quiz before anyone else</li>
+          <li>Club news and race-day offers</li>
+          <li>A Pass It Forward credit on your first donated pair</li>
+        </ul>
+      </div>
+      <form class="waitlist" id="waitlist-form">
+        <h3>Get in</h3>
+        <label>Name
+          <input type="text" name="name" autocomplete="given-name" required>
+        </label>
+        <label>Email or WhatsApp
+          <input type="text" name="contact" autocomplete="email" required>
+        </label>
+        <label>I'm here to
+          <select name="intent">
+            <option>Buy my first pair</option>
+            <option>Sell a pair I'm done with</option>
+            <option>Bring my run club in</option>
+            <option>Learn about fit</option>
+          </select>
+        </label>
+        <button class="btn" type="submit">Join the list</button>
+        <p class="form-note" id="wl-msg" role="status" aria-live="polite">Your details are only used to contact you about Sole4ward. Unsubscribe any time.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="guides" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">SoleGuide</p>
+          <h2 class="display">Learn it<br>before you buy.</h2>
+        </div>
+        <p>Plain guides on fit, wear and starting out. Written for beginners, checked for accuracy.</p>
+      </div>
+      <div class="guides">
+        <article class="guide">
+          <span class="k">Fit 101</span>
+          <h3>Measure your foot at home</h3>
+          <p>Length, width, and why your size changes from one brand to the next.</p>
+          <a href="#fit">Read the guide</a>
+        </article>
+        <article class="guide">
+          <span class="k">Pre-loved</span>
+          <h3>Buy used without the guesswork</h3>
+          <p>What to check in photos, how to grade wear, and what to ask a seller.</p>
+          <a href="#preloved">Read the guide</a>
+        </article>
+        <article class="guide">
+          <span class="k">Starting out</span>
+          <h3>Eight weeks to your first 5k</h3>
+          <p>Walk, run, rest. A simple plan you can follow with your club.</p>
+          <a href="#clubs">Read the guide</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-big" aria-hidden="true">SOLE<span class="four">4</span>WARD</div>
+    <div class="foot-grid">
+      <div>
+        <p>Every pair has miles left in it. Run far. Pass it forward.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#fit">Fit</a></li>
+          <li><a href="#preloved">Pre-loved</a></li>
+          <li><a href="#clubs">Clubs</a></li>
+          <li><a href="#guides">SoleGuide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#waitlist">Join the list</a></li>
+          <li><a href="#top">Contact</a></li>
+          <li><a href="#top">Privacy</a></li>
+          <li><a href="#top">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <span>&copy; 2026 Sole4ward. Pre-loved listings carry condition grades and a return policy.</span>
+      <span>Not medical advice. See a physio or doctor for injuries.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+
+  var SB_URL = 'https://jditarqteabtdsdtmqyw.supabase.co/rest/v1/', SB_KEY = 'sb_publishable_VqfRMoAHSGT0LGFtsi8UGQ_OQPmdwnM';
+  function sbInsert(table, row) {
+    return fetch(SB_URL + table, {
+      method: 'POST',
+      headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+      body: JSON.stringify(row)
+    }).then(function (r) { if (!r.ok) throw new Error('save failed'); return r.json(); });
+  }
+
+  document.getElementById('waitlist-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var f = e.target, msg = document.getElementById('wl-msg'), btn = f.querySelector('button[type=submit]');
+    btn.disabled = true; msg.textContent = 'Adding you...';
+    try {
+      await sbInsert('waitlist', { name: f.name.value, contact: f.contact.value, interest: f.intent.value });
+      f.reset(); msg.textContent = 'You are on the list. We will be in touch soon.';
+    } catch (err) {
+      msg.textContent = 'Something went wrong. Please try again.'; btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
