@@ -220,6 +220,9 @@
   .link-line { margin-top: 18px; font-weight: 800; }
   .note-box { background: #FFFDF8; border: 1px solid var(--mist); border-radius: 22px; padding: 26px 28px; margin-top: 30px; color: var(--slate); }
   @media (max-width: 960px) { .twocol { grid-template-columns: 1fr; } .bar-row { grid-template-columns: 1fr; } }
+
+  .credit-img::after { content: attr(data-credit); position: absolute; right: 12px; bottom: 12px; background: rgba(27,31,26,0.8); color: #F6F2EA; font-size: 12px; padding: 6px 10px; border-radius: 8px; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
+  .credit-img:hover::after { opacity: 1; }
 </style>
 
 </head>
@@ -251,7 +254,7 @@
         </div>
         <p class="chart-note" style="margin-top:22px">Starting in South Africa. Donations are free.</p>
       </div>
-      <div class="hero-visual" aria-hidden="true"><img src="img/new-race-shoe-male.jpg" alt=""></div>
+      <div class="hero-visual credit-img" data-credit="Photo: Pexels, photographer name to add" aria-hidden="true"><img src="img/new-race-shoe-male.jpg" alt=""></div>
     </div>
   </section>
 
@@ -386,7 +389,7 @@
           <span class="k">Fit</span>
           <h3>Measure and check your fit</h3>
           <p>Know your foot length and width, and why the same size differs from one brand to the next.</p>
-          <a href="#fit">Request a fit check</a>
+          <span>Check the brand's own size chart before you buy.</span>
         </article>
         <article class="guide">
           <span class="k">Choose</span>
@@ -401,60 +404,6 @@
           <a href="#waitlist">Join the waiting list</a>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section id="fit" style="padding-top:0">
-    <div class="wrap join">
-      <div>
-        <p class="kicker">Fit check, online</p>
-        <h2 class="display">Tell us how<br>you run.</h2>
-        <ul>
-          <li>Fill in the form. No fit day, no travel.</li>
-          <li>Tell us your terrain, weekly distance and foot width.</li>
-          <li>We reply with sizing guidance and the shoes that suit you.</li>
-        </ul>
-      </div>
-      <form class="waitlist" id="fit-form">
-        <h3>Request a fit check</h3>
-        <label>Name
-          <input type="text" name="name" autocomplete="name" required>
-        </label>
-        <label>Email or WhatsApp
-          <input type="text" name="contact" required>
-        </label>
-        <label>Country (required)
-          <select name="country" required>
-            <option value="">Select your country</option><option>South Africa</option><option>Botswana</option><option>Eswatini</option><option>Kenya</option><option>Lesotho</option><option>Mozambique</option><option>Namibia</option><option>Nigeria</option><option>Zambia</option><option>Zimbabwe</option><option>United Kingdom</option><option>United States</option><option>Other</option>
-          </select>
-        </label>
-        <label>Where do you mostly run?
-          <select name="running">
-            <option>Roads</option>
-            <option>Trails</option>
-            <option>Mixed</option>
-            <option>Not sure yet</option>
-          </select>
-        </label>
-        <label>Weekly distance
-          <select name="weekly">
-            <option>Just starting</option>
-            <option>Under 20 km</option>
-            <option>20 to 40 km</option>
-            <option>Over 40 km</option>
-          </select>
-        </label>
-        <label>Foot width
-          <select name="width">
-            <option>Standard</option>
-            <option>Wide</option>
-            <option>Narrow</option>
-            <option>Not sure</option>
-          </select>
-        </label>
-        <button class="btn" type="submit">Request my fit check</button>
-        <p class="form-note" id="fit-msg" role="status" aria-live="polite">Your details are used only to reply about your fit check.</p>
-      </form>
     </div>
   </section>
 
@@ -515,7 +464,6 @@
             <select name="intent">
               <option>Bid on pre-loved running shoes</option>
               <option>Donate a pair</option>
-              <option>Get a fit check</option>
             </select>
           </label>
           <button class="btn" type="submit">Join the runner list</button>
@@ -612,9 +560,6 @@
 
   bindSignup('waitlist-form', 'wl-msg', function (f, country) {
     return { name: f.name.value, contact: f.contact.value, interest: 'Runner list | ' + f.intent.value + ' | Country: ' + country };
-  });
-  bindSignup('fit-form', 'fit-msg', function (f, country) {
-    return { name: f.name.value, contact: f.contact.value, interest: 'Fit check | runs: ' + f.running.value + ' | weekly: ' + f.weekly.value + ' | width: ' + f.width.value + ' | Country: ' + country };
   });
   bindSignup('club-wait-form', 'club-msg', function (f, country) {
     return { name: f.host.value, contact: f.contact.value, interest: 'Club list | Club: ' + f.club.value + ' | Town: ' + f.town.value + ' | Country: ' + country };

@@ -4,11 +4,44 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Auction - Sole4ward</title>
-<meta name="description" content="Running shoes sold at auction. Every lot shows its full cost, reserve and club kitty. Listed as not brand-authenticated.">
+<meta name="description" content="Pre-loved running shoes at auction in South Africa. Every lot shows its cost, reserve and club kitty. Listed as not brand-authenticated.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<style>
+  .auction-bar { display: flex; flex-wrap: wrap; gap: 14px; align-items: end; justify-content: space-between; margin-top: 30px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+  .filters label { min-width: 150px; }
+  .count { font-weight: 800; color: var(--slate); font-size: 15px; }
+  .lot-top { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+  .timer { font-size: 13px; font-weight: 800; background: var(--ink); color: var(--paper); padding: 5px 10px; border-radius: 8px; }
+  .timer.ending { background: var(--clay); }
+  .lot h3 { font-size: 30px; margin-top: 12px; }
+  .lot .model { color: var(--slate); font-size: 14px; margin-top: 4px; }
+  .price-row { display: flex; justify-content: space-between; align-items: end; margin-top: 16px; gap: 10px; }
+  .price-row .label { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); }
+  .price-row .amt { font-family: var(--display); font-size: 40px; line-height: 1; color: var(--green); }
+  .price-row .bids { font-size: 13px; color: var(--slate); font-weight: 700; text-align: right; }
+  .reserve { display: inline-block; font-size: 12px; font-weight: 800; padding: 4px 9px; border-radius: 8px; margin-top: 10px; background: var(--mist); color: var(--ink); }
+  .reserve.met { background: var(--green); color: var(--paper); }
+  details.costs { margin-top: 14px; font-size: 14px; }
+  details.costs summary { cursor: pointer; font-weight: 800; color: var(--green); }
+  details.costs table { margin-top: 8px; }
+  .bid-btn { width: 100%; margin-top: 14px; }
+  .empty { background: var(--card); border: 1px dashed var(--green); border-radius: 22px; padding: 40px; margin-top: 30px; text-align: center; }
+  .empty h3 { font-size: 40px; }
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 50px; }
+  .rules div { background: var(--card); border: 1px solid var(--mist); border-radius: 18px; padding: 22px; }
+  .rules h3 { font-size: 26px; }
+  .rules p { color: var(--slate); font-size: 15px; margin-top: 8px; }
+  dialog { border: none; border-radius: 22px; padding: 0; width: min(520px, calc(100% - 30px)); background: var(--card); color: var(--ink); }
+  dialog::backdrop { background: rgba(27,31,26,0.55); }
+  dialog form { padding: 28px; display: grid; gap: 14px; }
+  dialog h3 { font-size: 34px; }
+  .min-note { font-size: 14px; color: var(--slate); }
+  @media (max-width: 900px) { .rules { grid-template-columns: 1fr; } .filters label { min-width: 0; flex: 1 1 140px; } }
+</style>
 </head>
 <body>
 <header class="nav">
@@ -22,90 +55,197 @@
   </div>
 </header>
 
-<main class="wrap page" id="lots">
-  <p class="kicker">Auction</p>
-  <h1 class="display">Every lot<br>shows its cost.</h1>
-  <p class="lead">Each lot shows exactly what it cost us, including collection, cleaning and listing. The reserve is cost plus 5%. Anything above the reserve is shown as profit, and 60% of that profit goes to the club named on the lot, if there is one.</p>
-  <p class="hint"><b>Not brand-authenticated.</b> Photos show the actual pair. Condition notes describe what we see, not where the pair came from.</p>
+<main class="wrap page">
+  <p class="kicker">Live auction</p>
+  <h1 class="display">Pre-loved.<br>Costs shown.</h1>
+  <p class="lead">Every lot shows what it cost us, its reserve and the club kitty. Bidding closes at a set time, and the highest bid at close wins if it meets the reserve.</p>
 
-  <div class="lots">
-
-    <article class="lot">
-      <div class="photo" style="background-image:url('img/used-grey-pink-female.jpg')" role="img" aria-label="Grey and pink running shoes, worn"></div>
-      <div class="lot-body">
-        <span class="tag">Example lot</span>
-        <h3>Grey and pink runner</h3>
-        <p class="grade">Condition: Good, normal wear. Women's, UK 6.</p>
-        <table>
-          <tr><td>Cost (collection, cleaning, listing)</td><td>R200</td></tr>
-          <tr><td>Reserve (cost plus 5%)</td><td>R210</td></tr>
-          <tr><td>Current bid (example)</td><td>R240</td></tr>
-          <tr><td>Profit above reserve</td><td>R30</td></tr>
-          <tr><td>Club kitty, 60% (Example Club)</td><td>R18</td></tr>
-        </table>
-        <div class="bid">
-          <label>Your bid (min R250)
-            <input type="number" min="250" placeholder="250" disabled>
-          </label>
-          <button class="btn" type="button" disabled>Bidding opens soon</button>
-        </div>
-        <p class="fine">Buyer pays delivery at cost, added at checkout.</p>
-      </div>
-    </article>
-
-    <article class="lot">
-      <div class="photo" style="background-image:url('img/used-blue-green-runner.jpg')" role="img" aria-label="Blue and green running shoes, used"></div>
-      <div class="lot-body">
-        <span class="tag">Example lot</span>
-        <h3>Blue and green runner</h3>
-        <p class="grade">Condition: Worn, still usable for walking or light runs. Men's, UK 9.</p>
-        <table>
-          <tr><td>Cost (collection, cleaning, listing)</td><td>R220</td></tr>
-          <tr><td>Reserve (cost plus 5%)</td><td>R231</td></tr>
-          <tr><td>Current bid (example)</td><td>R231</td></tr>
-          <tr><td>Profit above reserve</td><td>R0</td></tr>
-          <tr><td>Club kitty, 60%</td><td>R0</td></tr>
-        </table>
-        <div class="bid">
-          <label>Your bid (min R232)
-            <input type="number" min="232" placeholder="232" disabled>
-          </label>
-          <button class="btn" type="button" disabled>Bidding opens soon</button>
-        </div>
-        <p class="fine">Buyer pays delivery at cost, added at checkout.</p>
-      </div>
-    </article>
-
-    <article class="lot">
-      <div class="photo" style="background-image:url('img/used-nike-invincible-run3.jpg')" role="img" aria-label="Grey and orange running shoe, close-up"></div>
-      <div class="lot-body">
-        <span class="tag">Example lot</span>
-        <h3>Grey and orange runner</h3>
-        <p class="grade">Condition: Good, normal wear. Unisex, UK 8.</p>
-        <table>
-          <tr><td>Cost (collection, cleaning, listing)</td><td>R260</td></tr>
-          <tr><td>Reserve (cost plus 5%)</td><td>R273</td></tr>
-          <tr><td>Current bid (example)</td><td>R300</td></tr>
-          <tr><td>Profit above reserve</td><td>R27</td></tr>
-          <tr><td>Club kitty, 60%</td><td>R16</td></tr>
-        </table>
-        <div class="bid">
-          <label>Your bid (min R274)
-            <input type="number" min="274" placeholder="274" disabled>
-          </label>
-          <button class="btn" type="button" disabled>Bidding opens soon</button>
-        </div>
-        <p class="fine">Buyer pays delivery at cost, added at checkout.</p>
-      </div>
-    </article>
-
+  <div class="auction-bar">
+    <div class="filters">
+      <label>Grade
+        <select id="f-grade">
+          <option value="">All grades</option>
+          <option value="A+">A+ like new</option>
+          <option value="A">A good</option>
+          <option value="B">B worn</option>
+        </select>
+      </label>
+      <label>Size contains
+        <input type="text" id="f-size" placeholder="e.g. 8">
+      </label>
+      <label>Sort by
+        <select id="f-sort">
+          <option value="ending">Ending soonest</option>
+          <option value="bids">Most bids</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </label>
+    </div>
+    <p class="count" id="count">Loading lots...</p>
   </div>
 
-  <p class="hint">Example figures only. Final reserves, fees and auction rules are confirmed before launch.</p>
+  <div class="lots" id="lots"></div>
+  <div class="empty" id="empty" hidden>
+    <h3>No live lots yet</h3>
+    <p class="hint" style="margin-top:12px">Lots go live once donated pairs are cleaned and graded. Join the runner list on the home page and we will tell you when the first lots open.</p>
+    <p style="margin-top:18px"><a class="btn" href="index.html#waitlist">Join the runner list</a></p>
+  </div>
+
+  <div class="rules">
+    <div><h3>How bidding works</h3><p>Each bid must beat the current high bid by at least R10. The first bid must meet the reserve. Bids are binding if you win.</p></div>
+    <div><h3>Winning and payment</h3><p>When a lot closes with a bid at or above the reserve, we contact the winner to arrange payment and delivery. Delivery is paid at cost.</p></div>
+    <div><h3>What we do not claim</h3><p>Every lot is listed as not brand-authenticated. Photos show the actual pair, and condition notes describe what we see.</p></div>
+  </div>
 </main>
 
+<dialog id="bid-dialog">
+  <form id="bid-form">
+    <h3 id="bid-title">Place a bid</h3>
+    <p class="min-note" id="bid-min"></p>
+    <label>Your name
+      <input type="text" name="name" autocomplete="name" required>
+    </label>
+    <label>WhatsApp or email (we contact the winner here)
+      <input type="text" name="contact" required>
+    </label>
+    <label>Your bid (R)
+      <input type="number" name="amount" required>
+    </label>
+    <label class="check"><input type="checkbox" name="terms" required> If I win, I buy this pair at my bid, pay delivery at cost, and accept it as not brand-authenticated.</label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" type="submit" id="bid-submit">Place bid</button>
+      <button class="btn line" type="button" id="bid-cancel">Cancel</button>
+    </div>
+    <p class="form-note" id="bid-msg" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+
 <footer class="foot">
-  <div class="wrap"><p>&copy; 2026 Sole4ward. Every lot is listed as not brand-authenticated.</p></div>
+  <div class="wrap"><p>&copy; 2026 Sole4ward. Every lot is listed as not brand-authenticated. Fees and reserves are shown on each lot.</p></div>
 </footer>
+
+<script>
+  var SB_URL = 'https://jditarqteabtdsdtmqyw.supabase.co/rest/v1/', SB_KEY = 'sb_publishable_VqfRMoAHSGT0LGFtsi8UGQ_OQPmdwnM';
+  var HEADERS = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' };
+  var lots = [], activeLot = null;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function money(n) { return 'R' + Math.round(Number(n) || 0).toLocaleString('en-ZA'); }
+  function minBid(l) { return l.high_bid_zar > 0 ? l.high_bid_zar + l.min_increment_zar : (l.reserve_zar || 0); }
+  function timeLeft(ts) {
+    if (!ts) return { text: 'Open', ending: false, closed: false };
+    var ms = new Date(ts) - Date.now();
+    if (ms <= 0) return { text: 'Closed', ending: false, closed: true };
+    var d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000);
+    var text = d > 0 ? d + 'd ' + h + 'h' : h > 0 ? h + 'h ' + m + 'm' : m + 'm';
+    return { text: text + ' left', ending: ms < 6 * 3600000, closed: false };
+  }
+  function kitty(l) {
+    var profit = l.high_bid_zar > (l.reserve_zar || 0) ? l.high_bid_zar - (l.reserve_zar || 0) : 0;
+    return { profit: profit, kitty: l.club_name ? Math.round(profit * 0.6) : 0 };
+  }
+
+  async function load() {
+    var msg = document.getElementById('count');
+    try {
+      var r = await fetch(SB_URL + 'lot_board?select=*&order=ends_at.asc.nullslast', { headers: HEADERS });
+      if (!r.ok) throw new Error('load failed');
+      lots = await r.json();
+      render();
+    } catch (e) {
+      msg.textContent = 'Could not load lots. Please refresh.';
+    }
+  }
+
+  function visible() {
+    var g = document.getElementById('f-grade').value, s = document.getElementById('f-size').value.trim().toLowerCase(), sort = document.getElementById('f-sort').value;
+    var out = lots.filter(function (l) {
+      if (g && l.grade !== g) return false;
+      if (s && String(l.size || '').toLowerCase().indexOf(s) === -1) return false;
+      return true;
+    });
+    out.sort(function (a, b) {
+      if (sort === 'bids') return b.bid_count - a.bid_count;
+      if (sort === 'low') return (a.high_bid_zar || a.reserve_zar) - (b.high_bid_zar || b.reserve_zar);
+      if (sort === 'high') return (b.high_bid_zar || b.reserve_zar) - (a.high_bid_zar || a.reserve_zar);
+      return new Date(a.ends_at || 8640000000000000) - new Date(b.ends_at || 8640000000000000);
+    });
+    return out;
+  }
+
+  function card(l) {
+    var t = timeLeft(l.ends_at), k = kitty(l), met = l.high_bid_zar >= (l.reserve_zar || 0) && l.high_bid_zar > 0;
+    var img = l.image_url ? 'background-image:url(\'' + esc(l.image_url) + '\')' : '';
+    return '<article class="lot">' +
+      '<div class="photo" style="' + img + '" role="img" aria-label="' + esc(l.title) + '"></div>' +
+      '<div class="lot-body">' +
+        '<div class="lot-top"><span class="tag">Grade ' + esc(l.grade || '-') + '</span><span class="timer' + (t.ending ? ' ending' : '') + '">' + esc(t.text) + '</span></div>' +
+        '<h3>' + esc(l.title) + '</h3>' +
+        '<p class="model">' + esc(l.model || '') + (l.size ? ' · Size ' + esc(l.size) : '') + '</p>' +
+        '<p class="grade">' + esc(l.condition_notes || '') + '</p>' +
+        '<div class="price-row"><div><div class="label">' + (l.high_bid_zar > 0 ? 'Current bid' : 'Starting at') + '</div><div class="amt">' + money(l.high_bid_zar > 0 ? l.high_bid_zar : l.reserve_zar) + '</div></div>' +
+        '<div class="bids">' + l.bid_count + ' bid' + (l.bid_count === 1 ? '' : 's') + '</div></div>' +
+        '<span class="reserve' + (met ? ' met' : '') + '">' + (met ? 'Reserve met' : 'Reserve not yet met') + '</span>' +
+        '<details class="costs"><summary>See cost and kitty</summary>' +
+          '<table><tr><td>Cost (collection, cleaning, listing)</td><td>' + money(l.cost_zar) + '</td></tr>' +
+          '<tr><td>Reserve (cost plus 5%)</td><td>' + money(l.reserve_zar) + '</td></tr>' +
+          '<tr><td>Profit above reserve at current bid</td><td>' + money(k.profit) + '</td></tr>' +
+          '<tr class="total"><td>' + (l.club_name ? 'Club kitty, 60%: ' + esc(l.club_name) : 'No club named on this lot') + '</td><td>' + (l.club_name ? money(k.kitty) : 'R0') + '</td></tr></table>' +
+        '</details>' +
+        (t.closed ? '<p class="fine">Bidding has closed.</p>' :
+          '<button class="btn bid-btn" type="button" data-id="' + esc(l.id) + '">Place a bid from ' + money(minBid(l)) + '</button>') +
+      '</div></article>';
+  }
+
+  function render() {
+    var list = visible(), box = document.getElementById('lots'), count = document.getElementById('count');
+    box.innerHTML = list.map(card).join('');
+    document.getElementById('empty').hidden = lots.length > 0;
+    count.textContent = lots.length ? list.length + ' of ' + lots.length + ' live lots' : '';
+  }
+
+  document.getElementById('lots').addEventListener('click', function (e) {
+    var b = e.target.closest('.bid-btn');
+    if (!b) return;
+    activeLot = lots.find(function (l) { return String(l.id) === b.dataset.id; });
+    if (!activeLot) return;
+    var dlg = document.getElementById('bid-dialog'), form = document.getElementById('bid-form');
+    document.getElementById('bid-title').textContent = activeLot.title;
+    document.getElementById('bid-min').textContent = 'Minimum bid ' + money(minBid(activeLot)) + '. ' + (activeLot.high_bid_zar > 0 ? 'Next bids must beat the current high bid by R' + activeLot.min_increment_zar + '.' : 'The first bid must meet the reserve.');
+    form.amount.min = minBid(activeLot); form.amount.value = minBid(activeLot);
+    document.getElementById('bid-msg').textContent = '';
+    dlg.showModal();
+  });
+  document.getElementById('bid-cancel').addEventListener('click', function () { document.getElementById('bid-dialog').close(); });
+  ['f-grade', 'f-size', 'f-sort'].forEach(function (id) { document.getElementById(id).addEventListener('input', render); });
+
+  document.getElementById('bid-form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var f = e.target, msg = document.getElementById('bid-msg'), btn = document.getElementById('bid-submit');
+    var amount = Math.round(Number(f.amount.value));
+    if (!activeLot || !amount) { msg.textContent = 'Enter a bid amount.'; return; }
+    btn.disabled = true; msg.textContent = 'Placing your bid...';
+    try {
+      var r = await fetch(SB_URL + 'rpc/place_bid', {
+        method: 'POST', headers: HEADERS,
+        body: JSON.stringify({ p_lot: activeLot.id, p_name: f.name.value, p_contact: f.contact.value, p_amount: amount })
+      });
+      var body = await r.json().catch(function () { return {}; });
+      if (!r.ok) throw new Error(body.message || 'Bid not placed');
+      msg.textContent = 'Bid placed at ' + money(amount) + '. Check the lot for the latest high bid.';
+      f.reset();
+      await load();
+      setTimeout(function () { document.getElementById('bid-dialog').close(); }, 1400);
+    } catch (err) {
+      msg.textContent = err.message || 'Bid not placed. Please try again.';
+    }
+    btn.disabled = false;
+  });
+
+  load();
+  setInterval(load, 60000);
+  setInterval(render, 30000);
+</script>
 </body>
 </html>
